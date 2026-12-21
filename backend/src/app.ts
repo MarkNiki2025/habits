@@ -1,6 +1,8 @@
 import express from "express";
 import cookieParser from "cookie-parser";
 import authRoutes from "./api/auth/auth.routes.js";
+import { authRateLimit } from "./shared/middlewares/rateLimit.js";
+import { errorHandler } from "./shared/middlewares/errorHandler.js";
 
 const app = express();
 const clientUrl = process.env.CLIENT_URL ?? "http://localhost:5173";
@@ -21,7 +23,11 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use("/auth/login", authRateLimit);
+app.use("/auth/register", authRateLimit);
+app.use("/auth/refresh", authRateLimit);
 app.use("/auth", authRoutes);
+app.use(errorHandler);
 export default app;
 
 

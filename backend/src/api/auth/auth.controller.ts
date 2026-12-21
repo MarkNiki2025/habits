@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { login, register, getMe, logout } from "./auth.service.js";
+import { login, register, getMe, logout,refresh } from "./auth.service.js";
 import { loginSchema, registerSchema } from "./dto/auth.dto.js";
 import { z } from "zod"
 import { ACCESS_TIME, REFRESH_TIME } from "./constants.js";
@@ -70,11 +70,37 @@ export async function logoutController(req: Request, res: Response) {
   const refreshToken = req.cookies?.refreshToken;
 
   if (refreshToken) {
-    await logout(refreshToken);
+    try {
+      await logout(refreshToken);
+    } catch {
+      // Logout must clear browser cookies even if the token is expired or invalid.
+    }
   }
 
   res.clearCookie("accessToken", cookieOptions);
   res.clearCookie("refreshToken", cookieOptions);
 
   return res.status(204).send();
+}
+
+export async function refreshController(req: Request, res: Response) {
+  const refreshToken = req.cookies?.refreshToken;
+
+  if (!refreshToken) {
+    return res.status(401).json({ error: "Not authenticated" });
+  }
+
+  const result = await refresh(refreshToken);
+
+  res.cookie("accessToken", result.accessToken, {
+    ...cookieOptions,
+    maxAge: ACCESS_TIME,
+  });
+
+  res.cookie("refreshToken", result.refreshToken, {
+    ...cookieOptions,
+    maxAge: REFRESH_TIME,
+  });
+
+  return res.json({ user: result.user });
 }

@@ -4,7 +4,10 @@ export const registerSchema = z.object({
     email: z.email().toLowerCase().trim(),
     name: z.string().trim().min(2),
     password: z.string().min(8),
-    timezone: z.string().default("Europe/Kyiv")
+    timezone: z.string().refine((value) => {
+        try { new Intl.DateTimeFormat("en", { timeZone: value }); return true; }
+        catch { return false; }
+    }, "Invalid timezone").default("Europe/Kyiv")
 })
 
 export const loginSchema = z.object({

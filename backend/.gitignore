@@ -2,5 +2,5 @@ node_modules
 dist
 .env
 
-/generated/prisma
+/src/generated/prisma
 skills-lock.json

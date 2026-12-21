@@ -1,0 +1,16 @@
+import { z } from "zod"
+
+export const registerSchema = z.object({
+    email: z.email().toLowerCase().trim(),
+    name: z.string().trim().min(2),
+    password: z.string().min(8),
+    timezone: z.string().default("Europe/Kyiv")
+})
+
+export const loginSchema = z.object({
+    email: z.email().toLowerCase().trim(),
+    password: z.string().min(1),
+})
+
+export type RegisterDto = z.infer<typeof registerSchema>;
+export type LoginDto = z.infer<typeof loginSchema>;

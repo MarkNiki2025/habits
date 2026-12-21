@@ -1,5 +1,5 @@
 import  jwt  from "jsonwebtoken";
-
+import { createHash } from "node:crypto";
 
 export function signAccess(userId:string):string{
     const ACCESS_SECRET = process.env.JWT_ACCESS_SECRET;
@@ -28,3 +28,9 @@ export function verifyRefresh(token: string): { userId: string } {
     if (typeof payload === 'string' || !payload.userId) throw new Error ('Invalid token')
     return {userId: payload.userId as string}
 }
+
+
+export function hashToken(token: string) {
+  return createHash("sha256").update(token).digest("hex");
+}
+

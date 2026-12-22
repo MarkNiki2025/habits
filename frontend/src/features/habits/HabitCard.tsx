@@ -1,27 +1,57 @@
-import CheckinCircle from "@/features/checkins/CheckinCircle";
-import { getScheduleText } from "@/shared/utils/dateHelpers";
-import type { Habit } from "@/shared/types";
+import { CheckinCircle } from '@/features/checkins/CheckinCircle';
+import { Card } from '@/shared/components/Card';
 
 type HabitCardProps = {
-  habit: Habit;
+  title: string;
+  icon: string;
+  color: string;
+  schedule: string;
+  streak?: number;
   checked: boolean;
-  pending: boolean;
   onToggle: () => void;
 };
 
-export default function HabitCard({ habit, checked, pending, onToggle }: HabitCardProps) {
-  const schedule = habit.scheduleVersions.find((version) => version.effectiveTo === null);
-  const scheduleText = schedule ? getScheduleText(schedule.daysOfWeek) : "За розкладом";
-  const iconColor = /^#[\da-f]{3,8}$/i.test(habit.color) ? habit.color : "#4b694f";
-
+export function HabitCard({
+  title,
+  icon,
+  color,
+  schedule,
+  streak,
+  checked,
+  onToggle,
+}: HabitCardProps) {
   return (
-    <li className={`flex min-h-22 items-center gap-3 rounded-[18px] border border-[#e0e3da] bg-white px-4 py-3 shadow-[0_5px_18px_rgba(44,53,39,0.035)] sm:gap-4 sm:px-5 ${checked ? "opacity-75" : ""}`}>
-      <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-[#f0f4eb] text-2xl" style={{ color: iconColor }} aria-hidden="true">{habit.icon}</span>
-      <span className="min-w-0 flex-1">
-        <span className={`block truncate text-[15px] font-semibold text-[#20231f] sm:text-base ${checked ? "line-through decoration-[#7c987e]" : ""}`}>{habit.name}</span>
-        <span className="mt-1 block text-xs text-[#797d75]">{scheduleText}</span>
+    <Card
+      className={`flex-row! items-center gap-3! border-indigo-100! p-3.5! shadow-none! ${checked ? 'opacity-60' : ''}`}
+    >
+      <span
+        aria-hidden="true"
+        className="grid size-11 shrink-0 place-items-center rounded-xl text-xl"
+        style={{ backgroundColor: `color-mix(in srgb, ${color} 15%, white)` }}
+      >
+        {icon}
       </span>
-      <CheckinCircle checked={checked} pending={pending} habitName={habit.name} onClick={onToggle} />
-    </li>
+
+      <div className="min-w-0 flex-1">
+        <h3 className={`m-0 truncate text-[15px] font-semibold text-indigo-950 ${checked ? 'line-through' : ''}`}>
+          {title}
+        </h3>
+        <p className="m-0 mt-1 text-xs text-indigo-900/60">{schedule}</p>
+      </div>
+
+      {streak !== undefined && (
+        <span className="shrink-0 text-sm font-bold text-orange-600">
+          <span aria-hidden="true">🔥 </span>
+          <span className="sr-only">Серія: </span>
+          {streak}
+        </span>
+      )}
+
+      <CheckinCircle
+        checked={checked}
+        label={`Виконано: ${title}`}
+        onToggle={onToggle}
+      />
+    </Card>
   );
 }

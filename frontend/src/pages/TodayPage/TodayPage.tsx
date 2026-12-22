@@ -1,65 +1,106 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { logoutUser } from "@/features/auth/authSession";
-import { useAuthStore } from "@/features/auth/authStore";
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { logoutUser } from '@/features/auth/authSession';
+import { useAuthStore } from '@/features/auth/authStore';
+import { useCheckins } from '@/features/checkins/useCheckins';
+import { HabitList } from '@/features/habits/HabitList';
+import { useHabits } from '@/features/habits/useHabits';
+import { AppHeader } from '@/shared/components/AppHeader';
+import { Button } from '@/shared/components/Button';
+import type { Habit } from '@/shared/types';
+import { useStreaks } from '@/features/stats/useStreaks';
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/shared/components/Card";
+  getCalendarDateInTimezone,
+  getScheduleText,
+  getWeekDays,
+  getWeekdayIndex,
+} from '@/shared/utils/dateHelpers';
+import { DaySummary } from './components/DaySummary';
+import { WeekStrip } from './components/WeekStrip';
+
+function getSchedule(habit: Habit, date: string) {
+  return [...(habit.scheduleVersions ?? [])]
+    .sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom))
+    .find((version) => version.effectiveFrom.slice(0, 10) <= date);
+}
 
 export default function TodayPage() {
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
+  const timezone = user?.timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const today = getCalendarDateInTimezone(new Date(), timezone);
+  const [selectedDate, setSelectedDate] = useState(today);
+
+  const habits = useHabits();
+  const checkins = useCheckins(habits.habits, selectedDate);
+  const { streaks, refresh: refreshStreak } = useStreaks(habits.habits);
+
+  const scheduled = habits.habits.filter((habit) => {
+    if (!habit.scheduleVersions?.length) return true;
+    return getSchedule(habit, selectedDate)?.daysOfWeek.includes(getWeekdayIndex(selectedDate));
+  });
+
+  const items = scheduled.map((habit) => {
+    const schedule = getSchedule(habit, selectedDate);
+
+    return {
+      id: habit.id,
+      title: habit.name,
+      icon: habit.icon,
+      color: habit.color,
+      streak: streaks[habit.id],
+      schedule: schedule ? getScheduleText(schedule.daysOfWeek) : '',
+    };
+  });
+
+  const completedIds = scheduled.filter((habit) => checkins.checked[habit.id]).map((habit) => habit.id);
+  const isLoading = habits.isLoading || checkins.isLoading;
+  const error = habits.error ?? checkins.error;
+
   async function handleLogout() {
     setIsLoggingOut(true);
     await logoutUser();
-    navigate("/login", { replace: true });
+    navigate('/login', { replace: true });
+  }
+
+  function handleRetry() {
+    habits.reload();
+    checkins.reload();
   }
 
   return (
-    <main className="grid min-h-svh place-items-center bg-linear-to-br from-[#f0f4eb] via-[#f7f8f3] to-[#eee1c9] px-4 py-6 text-[#20231f]">
-      <Card className="w-full max-w-lg rounded-[20px] border-[#e0e3da]/90 bg-white/95 p-6 shadow-[0_24px_70px_rgba(44,53,39,0.09),0_3px_10px_rgba(44,53,39,0.03)]">
-        <CardHeader className="gap-1">
-          <p className="text-[10px] font-bold tracking-[1.65px] text-[#4b694f]">
-            HABITLY
-          </p>
-          <CardTitle className="text-2xl font-semibold tracking-[-0.8px] text-[#20231f]">
-            Welcome{user ? `, ${user.name}` : ""}.
-          </CardTitle>
-          <CardDescription className="text-sm text-[#797d75]">
-            Your habits for today will appear here soon.
-          </CardDescription>
-        </CardHeader>
+    <div className="min-h-svh bg-indigo-50/50 text-indigo-950">
+      <AppHeader
+        userName={user?.name}
+        onLogout={() => void handleLogout()}
+        isLoggingOut={isLoggingOut}
+      />
 
-        <CardContent className="mt-4 space-y-4">
-          {user && (
-            <dl className="space-y-1.5 rounded-xl border border-[#e6e8e1] bg-[#f7f8f3] p-4 text-xs">
-              <div className="flex justify-between gap-4">
-                <dt className="font-semibold text-[#333830]">Email</dt>
-                <dd className="text-[#595e56]">{user.email}</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="font-semibold text-[#333830]">Timezone</dt>
-                <dd className="text-[#595e56]">{user.timezone}</dd>
-              </div>
-            </dl>
-          )}
+      <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-5 py-4">
+        <WeekStrip dates={getWeekDays(today)} selectedDate={selectedDate} onSelect={setSelectedDate} />
 
-          <button
-            className="flex h-10 w-full cursor-pointer items-center justify-center rounded-[10px] border border-[#d6dad0] bg-white px-4 text-[13px] font-semibold text-[#20231f] transition hover:bg-[#f2f4ee] focus:outline-none focus:ring-[3px] focus:ring-[#4b694f]/20 disabled:cursor-not-allowed disabled:opacity-60"
-            type="button"
-            onClick={() => void handleLogout()}
-            disabled={isLoggingOut}
-          >
-            {isLoggingOut ? "Logging out..." : "Log out"}
-          </button>
-        </CardContent>
-      </Card>
-    </main>
+        {error && (
+          <div role="alert" className="flex items-center justify-between gap-3 rounded-xl bg-red-50 p-3 text-sm text-red-700">
+            <span>{error}</span>
+            <Button variant="secondary" size="sm" onClick={handleRetry}>Повторити</Button>
+          </div>
+        )}
+
+        {isLoading ? (
+          <p role="status" className="py-12 text-center text-sm">Завантаження…</p>
+        ) : habits.error ? null : (
+          <>
+            <DaySummary date={selectedDate} completed={completedIds.length} total={items.length} />
+            <HabitList
+              habits={items}
+              completedIds={completedIds}
+              onToggle={(id) => void checkins.toggle(id).then(() => refreshStreak(id))}
+            />
+          </>
+        )}
+      </main>
+    </div>
   );
 }

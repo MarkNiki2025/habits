@@ -1,22 +1,28 @@
-type CheckinCircleProps = {
+import type { ButtonHTMLAttributes } from 'react';
+import { Button } from '@/shared/components/Button';
+
+type CheckinCircleProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onToggle'> & {
   checked: boolean;
-  pending: boolean;
-  habitName: string;
-  onClick: () => void;
+  label: string;
+  onToggle: () => void;
 };
 
-export default function CheckinCircle({ checked, pending, habitName, onClick }: CheckinCircleProps) {
+export function CheckinCircle({ checked, label, onToggle, className = '', ...props }: CheckinCircleProps) {
+  const stateClasses = checked
+    ? 'border-green-400! bg-green-400! text-white!'
+    : 'border-indigo-200! bg-white! hover:border-indigo-400!';
+
   return (
-    <button
-      className={`grid size-10 shrink-0 place-items-center rounded-full border-2 text-lg font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#4b694f]/20 disabled:cursor-wait disabled:opacity-60 ${checked ? "border-[#4b694f] bg-[#4b694f] text-white" : "border-[#cbd5c5] bg-white text-[#4b694f] hover:border-[#4b694f]"}`}
-      type="button"
-      aria-label={`${checked ? "Зняти відмітку" : "Відмітити"}: ${habitName}`}
+    <Button
+      variant="ghost"
+      size="sm"
       aria-pressed={checked}
-      aria-busy={pending}
-      disabled={pending}
-      onClick={onClick}
+      aria-label={label}
+      onClick={onToggle}
+      className={`size-8 shrink-0 rounded-full! border-2! px-0! shadow-none! ${stateClasses} ${className}`}
+      {...props}
     >
-      {pending ? <span className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" /> : checked ? "✓" : ""}
-    </button>
+      {checked && <span aria-hidden="true">✓</span>}
+    </Button>
   );
 }

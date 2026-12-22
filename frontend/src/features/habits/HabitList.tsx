@@ -1,0 +1,39 @@
+import type { ComponentProps } from 'react';
+import { HabitCard } from '@/features/habits/HabitCard';
+import { EmptyState } from '@/shared/components/EmptyState';
+
+type HabitListItem = Omit<ComponentProps<typeof HabitCard>, 'checked' | 'onToggle'> & {
+  id: string;
+};
+
+type HabitListProps = {
+  habits: HabitListItem[];
+  completedIds: string[];
+  onToggle: (id: string) => void;
+};
+
+export function HabitList({ habits, completedIds, onToggle }: HabitListProps) {
+  if (habits.length === 0) {
+    return (
+      <EmptyState
+        icon="🌱"
+        title="Ще немає звичок"
+        description="На цей день нічого не заплановано."
+      />
+    );
+  }
+
+  return (
+    <ul className="m-0 flex list-none flex-col gap-2 p-0">
+      {habits.map(({ id, ...habit }) => (
+        <li key={id}>
+          <HabitCard
+            {...habit}
+            checked={completedIds.includes(id)}
+            onToggle={() => onToggle(id)}
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}

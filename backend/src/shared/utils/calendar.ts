@@ -7,13 +7,13 @@ export function isValidTimezone(timezone: string): boolean {
   }
 }
 
-export function todayInTimezone(timezone: string): string {
+export function todayInTimezone(timezone: string, now: Date = new Date()): string {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: timezone,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).formatToParts(new Date());
+  }).formatToParts(now);
   const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
   return `${values.year}-${values.month}-${values.day}`;
 }

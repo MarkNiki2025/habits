@@ -5,31 +5,28 @@ import {
   calendarDateString,
   parseCalendarDate,
   todayInTimezone,
-  weekdayForCalendarDate,
 } from "../../shared/utils/calendar.js";
-import { calculateCompletionRate, calculateCurrentStreak, calculateLongestStreak } from "./streak.js";
+import {
+  calculateCompletionRate,
+  calculateCurrentStreak,
+  calculateLongestStreak,
+  scheduledDatesForRange,
+} from "./streak.js";
 
 async function scheduledDates(habitId: string, from: string, to: string): Promise<string[]> {
   const versions = await db.habitScheduleVersion.findMany({
     where: { habitId },
     orderBy: { effectiveFrom: "asc" },
   });
-  const dates: string[] = [];
-  for (let date = from; compareDates(date, to) <= 0; date = addCalendarDays(date, 1)) {
-    const parsed = parseCalendarDate(date);
-    if (!parsed) continue;
-    const version = [...versions].reverse().find((candidate) => {
-      const effectiveFrom = calendarDateString(candidate.effectiveFrom);
-      const effectiveTo = candidate.effectiveTo ? calendarDateString(candidate.effectiveTo) : null;
-      return effectiveFrom <= date && (!effectiveTo || effectiveTo >= date);
-    });
-    if (version?.daysOfWeek.includes(weekdayForCalendarDate(date))) dates.push(date);
-  }
-  return dates;
-}
-
-function compareDates(a: string, b: string): number {
-  return a.localeCompare(b);
+  return scheduledDatesForRange(
+    versions.map((version) => ({
+      effectiveFrom: calendarDateString(version.effectiveFrom),
+      effectiveTo: version.effectiveTo ? calendarDateString(version.effectiveTo) : null,
+      daysOfWeek: version.daysOfWeek,
+    })),
+    from,
+    to,
+  );
 }
 
 export async function habitStats(userId: string, habitId: string, days: number) {

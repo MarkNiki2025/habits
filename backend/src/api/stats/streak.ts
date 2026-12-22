@@ -1,3 +1,36 @@
+import { addCalendarDays, weekdayForCalendarDate } from "../../shared/utils/calendar.js";
+
+export interface ScheduleVersion {
+  effectiveFrom: string;
+  effectiveTo: string | null;
+  daysOfWeek: number[];
+}
+
+export function resolveScheduleVersion(
+  versions: ScheduleVersion[],
+  date: string,
+): ScheduleVersion | null {
+  return [...versions]
+    .sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom))
+    .find((version) =>
+      version.effectiveFrom <= date &&
+      (version.effectiveTo === null || version.effectiveTo >= date),
+    ) ?? null;
+}
+
+export function scheduledDatesForRange(
+  versions: ScheduleVersion[],
+  from: string,
+  to: string,
+): string[] {
+  const dates: string[] = [];
+  for (let date = from; date <= to; date = addCalendarDays(date, 1)) {
+    const version = resolveScheduleVersion(versions, date);
+    if (version?.daysOfWeek.includes(weekdayForCalendarDate(date))) dates.push(date);
+  }
+  return dates;
+}
+
 export interface StreakInput {
   scheduledDates: string[];
   completedDates: string[];

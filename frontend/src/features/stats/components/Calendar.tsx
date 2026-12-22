@@ -31,7 +31,7 @@ export function Calendar({ today, completedDates, isScheduled, onToggle, disable
         const label = `${formatter.format(new Date(`${date}T00:00:00.000Z`))}, ${status}`;
 
         const color = isFuture
-          ? 'border-dashed! border-indigo-200! bg-white!'
+          ? 'border-dashed! border-indigo-200! bg-surface!'
           : isDone
             ? 'bg-green-500!'
             : scheduled

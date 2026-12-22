@@ -9,7 +9,7 @@ function classes(base: string, className?: string) {
 export function Card({ className, ...props }: CardProps) {
   return (
     <section
-      className={classes('flex flex-col gap-6 rounded-2xl border border-gray-200 bg-white p-6 text-gray-900 shadow-sm', className)}
+      className={classes('flex flex-col gap-6 rounded-2xl border border-gray-200 bg-surface p-6 text-gray-900 shadow-sm', className)}
       {...props}
     />
   );

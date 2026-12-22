@@ -34,7 +34,7 @@ export function Modal({ open, onClose, title, children, footer, className }: Mod
         if (e.target === e.currentTarget) onClose();
       }}
       className={classes(
-        'm-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-gray-200 bg-white p-0 text-gray-900 shadow-xl backdrop:bg-black/50',
+        'm-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-gray-200 bg-surface p-0 text-gray-900 shadow-xl backdrop:bg-black/50',
         className,
       )}
     >

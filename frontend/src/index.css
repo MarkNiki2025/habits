@@ -21,3 +21,33 @@
     min-height: 100vh;
   }
 }
+
+@theme {
+  --color-surface: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-surface: #1b1a2e;
+
+  --color-indigo-50: #121121;
+  --color-indigo-100: #2b2946;
+  --color-indigo-200: #403d66;
+  --color-indigo-900: #d6d4f5;
+  --color-indigo-950: #efeeff;
+
+  --color-gray-50: #25243b;
+  --color-gray-100: #2b2946;
+  --color-gray-200: #36344f;
+  --color-gray-300: #4a4768;
+  --color-gray-500: #a5a3bd;
+  --color-gray-900: #efeeff;
+
+  --color-red-50: #3a1d27;
+  --color-red-200: #6b2c3a;
+  --color-red-700: #fca5a5;
+}
+
+body {
+  background-color: var(--color-surface);
+}

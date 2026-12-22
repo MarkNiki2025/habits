@@ -30,7 +30,7 @@ export function HabitCard({
     >
       <span
         className="grid size-11 shrink-0 place-items-center rounded-xl"
-        style={{ color, backgroundColor: `color-mix(in srgb, ${color} 15%, white)` }}
+        style={{ color, backgroundColor: `color-mix(in srgb, ${color} 15%, var(--color-surface))` }}
       >
         <HabitIcon name={icon} />
       </span>

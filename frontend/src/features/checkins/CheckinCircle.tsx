@@ -10,7 +10,7 @@ type CheckinCircleProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onToggl
 export function CheckinCircle({ checked, label, onToggle, className = '', ...props }: CheckinCircleProps) {
   const stateClasses = checked
     ? 'border-green-400! bg-green-400! text-white!'
-    : 'border-indigo-200! bg-white! hover:border-indigo-400!';
+    : 'border-indigo-200! bg-surface! hover:border-indigo-400!';
 
   return (
     <Button

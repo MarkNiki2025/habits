@@ -2,10 +2,10 @@ import axios, { type AxiosRequestConfig, type InternalAxiosRequestConfig } from 
 import type { User } from "@/shared/types";
 
 const AUTH_ENDPOINTS_WITHOUT_REFRESH = new Set([
-  "/auth/login",
-  "/auth/register",
-  "/auth/refresh",
-  "/auth/logout",
+  "/api/v1/auth/login",
+  "/api/v1/auth/register",
+  "/api/v1/auth/refresh",
+  "/api/v1/auth/logout",
 ]);
 
 export type AuthAxiosRequestConfig<D = unknown> = AxiosRequestConfig<D> & {
@@ -48,7 +48,7 @@ function getRequestPathname(url: string | undefined): string {
 function refreshSession(): Promise<void> {
   if (!refreshPromise) {
     refreshPromise = axios
-      .post<RefreshResponse>("/auth/refresh", undefined, { withCredentials: true })
+      .post<RefreshResponse>("/api/v1/auth/refresh", undefined, { withCredentials: true })
       .then((response) => {
         if (response.data?.user) {
           authHandlers.onRefreshSuccess?.(response.data.user);

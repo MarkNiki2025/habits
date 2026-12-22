@@ -34,12 +34,6 @@ app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/habits", habitsRoutes);
 app.use("/api/v1/habits", checkInsRoutes);
 app.use("/api/v1/habits", statsRoutes);
-
-// Temporary compatibility routes for clients not yet migrated.
-app.use("/auth/login", authRateLimit);
-app.use("/auth/register", authRateLimit);
-app.use("/auth/refresh", authRateLimit);
-app.use("/auth", authRoutes);
 app.use(errorHandler);
 export default app;
 

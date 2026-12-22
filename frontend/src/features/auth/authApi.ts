@@ -30,7 +30,7 @@ export function detectUserTimezone(): string {
 }
 
 export async function login(email: string, password: string): Promise<User> {
-  const { data } = await apiClient.post<AuthResponse>("/auth/login", {
+  const { data } = await apiClient.post<AuthResponse>("/api/v1/auth/login", {
     email,
     password,
   });
@@ -44,7 +44,7 @@ export async function register(
   password: string,
   timezone: string,
 ): Promise<User> {
-  const { data } = await apiClient.post<AuthResponse>("/auth/register", {
+  const { data } = await apiClient.post<AuthResponse>("/api/v1/auth/register", {
     name,
     email,
     password,
@@ -58,15 +58,15 @@ export async function getMe(options?: { skipAuthRefresh?: boolean }): Promise<Us
   const config: AuthAxiosRequestConfig = options?.skipAuthRefresh
     ? { _skipAuthRefresh: true }
     : {};
-  const { data } = await apiClient.get<AuthResponse>("/auth/me", config);
+  const { data } = await apiClient.get<AuthResponse>("/api/v1/auth/me", config);
   return data.user;
 }
 
 export async function refresh(): Promise<User> {
-  const { data } = await apiClient.post<AuthResponse>("/auth/refresh");
+  const { data } = await apiClient.post<AuthResponse>("/api/v1/auth/refresh");
   return data.user;
 }
 
 export async function logout(): Promise<void> {
-  await apiClient.post("/auth/logout");
+  await apiClient.post("/api/v1/auth/logout");
 }

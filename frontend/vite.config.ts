@@ -16,7 +16,7 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      '/auth': {
+      '/api/v1': {
         target: 'http://localhost:4000',
         changeOrigin: true,
       },

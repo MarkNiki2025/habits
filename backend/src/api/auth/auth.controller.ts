@@ -2,7 +2,7 @@ import type { Request, Response } from "express";
 import { login, register, getMe, logout,refresh, updateTimezone } from "./auth.service.js";
 import { loginSchema, registerSchema, updateTimezoneSchema } from "./dto/request.dto.js";
 import { ACCESS_TIME, REFRESH_TIME } from "./constants.js";
-import { apiError } from "../../shared/errors.js";
+import { apiError } from "../../shared/utils/errors.js";
 import { env } from "../../shared/config/environment.config.js";
 import { verifyAccess } from "./utils/jwt.js";
 

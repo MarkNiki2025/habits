@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { loginUser } from '@/features/auth/authSession';
+import { getApiErrorMessage } from '@/shared/utils/apiError';
 import {
   Card,
   CardContent,
@@ -19,8 +21,30 @@ const loginSchema = z.object({
 
 type TLogin = z.infer<typeof loginSchema>;
 
+type RedirectState = {
+  from?: {
+    pathname?: string;
+    search?: string;
+    hash?: string;
+  };
+};
+
+function getSafeRedirectPath(state: unknown): string {
+  const from = (state as RedirectState | null)?.from;
+  const pathname = from?.pathname;
+
+  if (typeof pathname === 'string' && pathname.startsWith('/') && !pathname.startsWith('//')) {
+    return `${pathname}${from?.search ?? ''}${from?.hash ?? ''}`;
+  }
+
+  return '/';
+}
+
 export default function LoginPage() {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [showPassword, setShowPassword] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -30,8 +54,15 @@ export default function LoginPage() {
     mode: 'onBlur',
   });
 
-  function onSubmit(_data: TLogin) {
-    // Authentication API hookup will go here.
+  async function onSubmit(data: TLogin) {
+    setSubmitError(null);
+
+    try {
+      await loginUser(data.email, data.password);
+      navigate(getSafeRedirectPath(location.state), { replace: true });
+    } catch (error: unknown) {
+      setSubmitError(getApiErrorMessage(error, 'Unable to sign in. Please try again.'));
+    }
   }
 
   return (
@@ -54,6 +85,15 @@ export default function LoginPage() {
 
         <CardContent className="mt-5">
           <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)} noValidate>
+            {submitError && (
+              <div
+                className="mb-3.5 rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs leading-snug text-red-700"
+                role="alert"
+              >
+                {submitError}
+              </div>
+            )}
+
             <label className="mb-2 block text-xs font-semibold text-[#333830]" htmlFor="email">Email address</label>
             <input
               className="h-11 w-full rounded-[10px] border border-[#e6e8e1] bg-white px-3.5 text-[13px] text-[#20231f] outline-none transition placeholder:text-[#a3a69f] focus:border-[#7c987e] focus:ring-[3px] focus:ring-[#4b694f]/10 aria-[invalid=true]:border-red-500"
@@ -90,8 +130,8 @@ export default function LoginPage() {
             </div>
             {errors.password && <p className="mt-1 text-[11px] leading-snug text-red-700" id="password-error">{errors.password.message}</p>}
 
-            <button className="mt-4.5 flex h-11 items-center justify-center gap-2.5 rounded-[10px] bg-[#4b694f] text-[13px] font-bold text-white transition hover:-translate-y-px hover:bg-[#3f5d43] disabled:cursor-not-allowed disabled:opacity-60" type="submit" disabled={isSubmitting}>
-              Sign in <span aria-hidden="true">→</span>
+            <button className="mt-4.5 flex h-11 cursor-pointer items-center justify-center gap-2.5 rounded-[10px] bg-[#4b694f] text-[13px] font-bold text-white transition hover:-translate-y-px hover:bg-[#3f5d43] disabled:cursor-not-allowed disabled:opacity-60" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Signing in...' : <>Sign in <span aria-hidden="true">→</span></>}
             </button>
           </form>
         </CardContent>

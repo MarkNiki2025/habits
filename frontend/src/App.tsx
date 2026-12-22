@@ -25,6 +25,7 @@ export default function App() {
           <Route path="/" element={<TodayPage />} />
           <Route path="/habits" element={<HabitsPage />} />
           <Route path="/habits/:id" element={<HabitDetailPage />} />
+          <Route path="/habits/new" element={<HabitsPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

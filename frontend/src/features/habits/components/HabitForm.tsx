@@ -152,6 +152,7 @@ function HabitForm({ habit, onClose, onSaved }: HabitFormProps) {
 
 export function HabitFormModal({ open, ...props }: HabitFormProps & { open: boolean }) {
   return (
+    
     <Modal open={open} onClose={props.onClose} title={props.habit ? 'Редагувати звичку' : 'Нова звичка'}>
       <HabitForm {...props} />
     </Modal>

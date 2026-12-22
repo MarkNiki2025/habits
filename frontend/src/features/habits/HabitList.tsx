@@ -8,19 +8,19 @@ type HabitListItem = Omit<ComponentProps<typeof HabitCard>, 'checked' | 'onToggl
 
 type HabitListProps = {
   habits: HabitListItem[];
-  completedIds: string[];
-  onToggle: (id: string) => void;
+  completedIds?: string[];
+  onToggle?: (id: string) => void;
+  emptyDescription?: string;
 };
 
-export function HabitList({ habits, completedIds, onToggle }: HabitListProps) {
+export function HabitList({
+  habits,
+  completedIds = [],
+  onToggle,
+  emptyDescription = 'На цей день нічого не заплановано.',
+}: HabitListProps) {
   if (habits.length === 0) {
-    return (
-      <EmptyState
-        icon="🌱"
-        title="Ще немає звичок"
-        description="На цей день нічого не заплановано."
-      />
-    );
+    return <EmptyState icon="🌱" title="Ще немає звичок" description={emptyDescription} />;
   }
 
   return (
@@ -30,7 +30,7 @@ export function HabitList({ habits, completedIds, onToggle }: HabitListProps) {
           <HabitCard
             {...habit}
             checked={completedIds.includes(id)}
-            onToggle={() => onToggle(id)}
+            onToggle={onToggle ? () => onToggle(id) : undefined}
           />
         </li>
       ))}

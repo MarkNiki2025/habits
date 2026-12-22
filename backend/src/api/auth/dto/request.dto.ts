@@ -22,5 +22,16 @@ export const loginSchema = z.object({
   password: z.string().min(1),
 });
 
+export const updateTimezoneSchema = z.object({
+  timezone: z.string().refine((value) => {
+    try {
+      new Intl.DateTimeFormat("en", { timeZone: value });
+      return true;
+    } catch {
+      return false;
+    }
+  }, "Invalid timezone"),
+});
+
 export type RegisterRequestDto = z.infer<typeof registerSchema>;
 export type LoginRequestDto = z.infer<typeof loginSchema>;

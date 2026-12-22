@@ -1,4 +1,4 @@
-import { createUser, findUserByEmail, saveRefreshToken, findUserById,revokeRefreshToken,findActiveRefreshToken,rotateRefreshToken} from "./auth.repository.js";
+import { createUser, findUserByEmail, saveRefreshToken, findUserById,revokeRefreshToken,findActiveRefreshToken,rotateRefreshToken,updateUserTimezone} from "./auth.repository.js";
 import type { LoginRequestDto, RegisterRequestDto } from "./dto/request.dto.js";
 import type { AuthUserResponseDto } from "./dto/response.dto.js";
 import { comparePassword, hashPassword } from "./utils/password.js";
@@ -70,6 +70,11 @@ export async function getMe(accessToken:string) {
     if (!user) throw new HttpError(401, "Not authenticated");
 
     return toAuthUser(user);
+}
+
+export async function updateTimezone(userId: string, timezone: string) {
+  const user = await updateUserTimezone(userId, timezone);
+  return toAuthUser(user);
 }
 
 export async function logout(refreshToken: string) {

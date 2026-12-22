@@ -18,6 +18,10 @@ export async function findUserById(id: string) {
   return db.user.findUnique({ where: { id } });
 }
 
+export async function updateUserTimezone(id: string, timezone: string) {
+  return db.user.update({ where: { id }, data: { timezone } });
+}
+
 export async function saveRefreshToken(
   userId: string,
   tokenHash: string,

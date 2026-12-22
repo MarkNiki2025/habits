@@ -1,9 +1,10 @@
 import type { Request, Response } from "express";
-import { login, register, getMe, logout,refresh } from "./auth.service.js";
-import { loginSchema, registerSchema } from "./dto/request.dto.js";
+import { login, register, getMe, logout,refresh, updateTimezone } from "./auth.service.js";
+import { loginSchema, registerSchema, updateTimezoneSchema } from "./dto/request.dto.js";
 import { ACCESS_TIME, REFRESH_TIME } from "./constants.js";
 import { apiError } from "../../shared/errors.js";
 import { env } from "../../shared/config/environment.config.js";
+import { verifyAccess } from "./utils/jwt.js";
 
 const cookieOptions = {
   httpOnly: true,
@@ -69,6 +70,17 @@ export async function meController(req: Request, res: Response) {
 
   const user = await getMe(accessToken);
   return res.json({ user });
+}
+
+export async function updateTimezoneController(req: Request, res: Response) {
+  const accessToken = req.cookies?.accessToken;
+  if (!accessToken) return res.status(401).json(apiError("UNAUTHENTICATED", "Not authenticated"));
+  const { userId } = verifyAccess(accessToken);
+  const parsed = updateTimezoneSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json(apiError("VALIDATION_ERROR", parsed.error.issues.map((issue) => issue.message).join("; ")));
+  }
+  return res.json({ user: await updateTimezone(userId, parsed.data.timezone) });
 }
 
 export async function logoutController(req: Request, res: Response) {

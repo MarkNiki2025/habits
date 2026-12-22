@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { detectUserTimezone } from '@/features/auth/authApi';
+import { registerUser } from '@/features/auth/authSession';
+import { getApiErrorMessage } from '@/shared/utils/apiError';
 import {
   Card,
   CardContent,
@@ -23,7 +26,9 @@ type TRegister = z.infer<typeof registerSchema>;
 const inputClassName = 'h-11 w-full rounded-[10px] border border-[#e6e8e1] bg-white px-3.5 text-[13px] text-[#20231f] outline-none transition placeholder:text-[#a3a69f] focus:border-[#7c987e] focus:ring-[3px] focus:ring-[#4b694f]/10 aria-[invalid=true]:border-red-500';
 
 export default function RegisterPage() {
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -33,8 +38,18 @@ export default function RegisterPage() {
     mode: 'onBlur',
   });
 
-  function onSubmit(_data: TRegister) {
-    // Registration API hookup will go here.
+  async function onSubmit(data: TRegister) {
+    setSubmitError(null);
+
+    try {
+      const timezone = detectUserTimezone();
+      await registerUser(data.name, data.email, data.password, timezone);
+      navigate('/', { replace: true });
+    } catch (error: unknown) {
+      setSubmitError(
+        getApiErrorMessage(error, 'Unable to create account. Please try again.'),
+      );
+    }
   }
 
   return (
@@ -54,6 +69,15 @@ export default function RegisterPage() {
         </CardHeader>
         <CardContent className="mt-2">
           <form className="flex flex-col" onSubmit={handleSubmit(onSubmit)} noValidate>
+            {submitError && (
+              <div
+                className="mb-2.5 rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2 text-xs leading-snug text-red-700"
+                role="alert"
+              >
+                {submitError}
+              </div>
+            )}
+
             <label className="mb-1.5 block text-xs font-semibold text-[#333830]" htmlFor="name">Name</label>
             <input
               className={inputClassName}
@@ -87,7 +111,7 @@ export default function RegisterPage() {
                 id="password"
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Enter your password"
-                autoComplete="current-password"
+                autoComplete="new-password"
                 aria-invalid={Boolean(errors.password)}
                 aria-describedby={errors.password ? 'password-error' : undefined}
                 {...register('password')}
@@ -103,15 +127,15 @@ export default function RegisterPage() {
             </div>
             {errors.password && <p className="mt-1 text-[11px] leading-snug text-red-700" id="password-error">{errors.password.message}</p>}
 
-            <button className="mt-2 flex h-10 items-center justify-center gap-2.5 rounded-[10px] bg-[#4b694f] text-[13px] font-bold text-white transition hover:-translate-y-px hover:bg-[#3f5d43] disabled:cursor-not-allowed disabled:opacity-60" type="submit" disabled={isSubmitting}>
-              Create account <span aria-hidden="true">→</span>
+            <button className="mt-2 flex h-10 cursor-pointer items-center justify-center gap-2.5 rounded-[10px] bg-[#4b694f] text-[13px] font-bold text-white transition hover:-translate-y-px hover:bg-[#3f5d43] disabled:cursor-not-allowed disabled:opacity-60" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Creating account...' : <>Create account <span aria-hidden="true">→</span></>}
             </button>
           </form>
         </CardContent>
 
         <CardFooter className="flex justify-between">
           <p className="m-0 text-center text-xs text-[#797d75]">
-            Allready have an account?{" "}
+            Already have an account?{" "}
             <Link className="font-semibold text-[#4b694f] hover:underline hover:underline-offset-4" to="/login">Sign in</Link>
           </p>
           <p className=" border-[#eff0eb] text-center text-[10px] tracking-[.35px] text-[#9a9d95]">Small steps. Strong habits.</p>

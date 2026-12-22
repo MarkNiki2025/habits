@@ -4,7 +4,7 @@ import { initializeAuth } from "@/features/auth/authSession";
 import { GuestRoute, ProtectedRoute } from "@/features/auth/RouteGuards";
 import LoginPage from "@/pages/LoginPage/LoginPage";
 import RegisterPage from "@/pages/RegisterPage/RegisterPage";
-import TodayPage from "@/pages/TodayPage";
+import TodayPage from "@/pages/TodayPage/TodayPage";
 
 export default function App() {
   useEffect(() => {

@@ -2,53 +2,119 @@
 
 ## Purpose
 
-This repository is an Express/TypeScript + Prisma/PostgreSQL backend and Vite/React/TypeScript frontend for the Habit Tracker project. Use this file as the project-level operating guide.
+Project-level operating guide for the **Habit Tracker** repository (Express 5 / TypeScript / Prisma 7 / PostgreSQL backend and Vite / React / TypeScript frontend).
 
-The project is not complete: many backend feature folders and frontend pages/components exist as scaffolding or partial implementations. Before changing a feature, verify its implementation and do not assume placeholders are complete.
+The repository contains scaffolding and partial implementations alongside working code. Treat this file as the authoritative guide for conventions, safety, and workflow—while always verifying actual code state before acting.
 
-## Repository layout
+Because the developer is actively learning software development, prioritize clear explanations of architectural decisions, trade-offs, and implementation details over merely producing code.
 
-- `backend/`: Express API, Prisma schema/migrations, TypeScript tests, Dockerfile.
-- `backend/src/api/`: feature modules organized as routes/controllers/services/repositories/DTOs.
-- `backend/src/shared/`: cross-cutting configuration, middleware, errors, and utilities.
-- `backend/src/tests/`: unit and integration test locations.
-- `backend/src/generated/prisma/`: generated Prisma client code; normally do not edit manually.
-- `backend/prisma/schema.prisma`: source Prisma schema.
+## Repository Layout
+
+- `backend/`: Express API, Prisma schema/migrations, tests, Dockerfile.
+  - `backend/src/api/<feature>/`: Feature modules structured as DTO/schema → routes → controller → service → repository.
+  - `backend/src/shared/`: Cross-cutting config, middleware, errors, types, and utilities.
+  - `backend/src/tests/`: `unit/` and `integration/` tests.
+  - `backend/src/generated/prisma/`: Generated Prisma client; **never edit manually**.
+  - `backend/prisma/`: `schema.prisma`, migrations, and Prisma config.
 - `frontend/`: Vite React application.
-- `frontend/src/features/`: feature APIs and hooks/components.
-- `frontend/src/pages/`: route-level screens.
-- `frontend/src/shared/`: shared components, hooks, types, and utilities.
-- `docker/docker-compose.yml`: local PostgreSQL/backend/frontend orchestration.
-- `.env.example` files: environment templates; never commit real secrets.
+  - `frontend/src/features/<feature>/`: Feature API clients, hooks, and components.
+  - `frontend/src/pages/`: Route-level screens.
+  - `frontend/src/shared/`: Shared components, hooks, types, and utilities.
+- `docker/`: `docker-compose.yml` for local PostgreSQL, backend, and frontend orchestration.
+- `docs/plans/`: Markdown implementation plans (create if it does not exist).
+- `.env.example` files: Environment variable templates (never store real secrets).
 
-## Current implementation status
+## Implementation Status (Snapshot — Verify Before Relying)
 
-- PostgreSQL/Prisma is configured.
-- Authentication has been started, including JWT cookie handling, refresh-token logic, DTO validation, and login rate limiting. Verify and preserve behavior before editing.
-- Backend habit, check-in, and stats folders exist and may contain partial or placeholder code.
-- Frontend has auth and feature/page scaffolding, but routes/UI are not complete. The router currently exposes login/register and is not the final application navigation.
-- `backend/src/api/stats/streak.ts` is a placeholder/clean-function location, not evidence of a complete streak implementation.
-- Swagger is not connected. Use code-first `swagger-jsdoc` + `swagger-ui-express` with JSDoc annotations when implemented.
+> This section is a historical snapshot, **not** permanent truth. Always inspect the actual repository before assuming what is implemented or missing.
+
+- PostgreSQL and Prisma are configured.
+- Authentication has started (JWT cookie handling, refresh-token logic, DTO validation, login rate limiting).
+- Backend `habits`, `checkins`, and `stats` folders contain partial or placeholder code (including `backend/src/api/stats/streak.ts` as a pure-function placeholder).
+- Frontend has auth and feature/page scaffolding, but routes/UI are incomplete (initial router exposes login/register only).
+- Swagger (`swagger-jsdoc` + `swagger-ui-express`) is not connected yet.
 - Vitest is not yet configured for backend tests.
 
-## Working agreements
+## Development Workflow (Mandatory)
 
-1. Make the smallest complete change for the requested feature.
-2. Before implementing, trace the relevant existing routes, DTOs, repositories/schema, services, frontend API/hooks/pages, and environment/proxy configuration end to end. Reproduce the current data flow and identify which pieces are placeholders or complete.
-3. Do not silently invent API contracts or database fields; confirm conventions from existing code and update connected backend/frontend code together.
-4. Reuse existing feature-module patterns: DTO/schema -> routes/controller -> service -> repository.
-5. Keep shared concerns centralized (authentication, authorization, errors, environment, date/time helpers).
-6. Do not edit `backend/src/generated/prisma/` manually. Change `backend/prisma/schema.prisma`, then generate/migrate using the project toolchain.
-7. Preserve existing behavior unless the task intentionally changes it.
-8. Report uncertainty and blockers explicitly; do not present guessed validation or test results as facts.
+Follow this sequence for every new development task:
 
-## API conventions
+**Task → Analysis → Implementation Options → Plan → Explicit Approval → Implementation → Verification → Final Response & Commit Command**
 
-- All new API routes must use the `/api/v1` prefix (for example, `/api/v1/habits`).
-- Existing `/auth` routes are legacy/compatibility implementation details. Do not add new legacy routes or migrate existing routes casually: inspect frontend proxy/reverse-proxy and Nginx configuration first.
-- Use REST resources and authenticated user context for ownership checks.
-- List endpoints that support normal paging should accept `page` and `limit`.
-- Use one error JSON shape:
+### 1. Task Analysis
+- Check `git status` and read relevant parts of `AGENT.md` and the codebase.
+- Trace the existing end-to-end flow: routes, DTOs, controllers, services, repositories/schema, frontend API/hooks/pages, and env/proxy/Nginx config as applicable.
+- Identify what is complete vs. placeholder; do not assume existing code works as intended.
+- Report uncertainties or blockers explicitly.
+
+### 2. Present Implementation Options
+Before writing a plan or code, present viable implementation approaches. For each option:
+- Explain how it works.
+- List advantages and disadvantages.
+- Note architectural implications and complexity.
+- Recommend the best option and justify why.
+
+### 3. Create an Implementation Plan
+After discussing options, write a concise but sufficiently detailed Markdown plan in `docs/plans/` (create the directory if missing), using a descriptive filename (e.g., `docs/plans/implement-habit-streaks.md`). Do not create duplicate plans for the same task without a clear reason.
+
+Include:
+- Task objective and expected behavior.
+- Selected approach and reasoning.
+- Affected files and modules.
+- Step-by-step implementation instructions.
+- Backend, frontend, database, and API changes (where applicable).
+- Testing strategy and expected test cases.
+- Edge cases, risks, and security considerations.
+- Acceptance criteria.
+
+Write plans clearly so a developer who is still learning can follow the reasoning.
+
+### 4. Wait for Explicit Approval (Mandatory Checkpoint)
+- **Allowed before approval:** Reading the repo and creating/updating documentation inside `docs/plans/`.
+- **Forbidden before approval:** Modifying application code, configuration, dependencies, lockfiles, database schemas, migrations, or any other implementation-related file.
+- Approval must be **explicit**. Silence, partial comments, or ambiguous replies are **not** approval.
+- Allow time to review, ask questions, discuss alternatives, and revise the plan before proceeding.
+
+### 5. Implementation
+After explicit approval:
+- Follow the approved plan and implement the smallest complete solution.
+- Preserve existing architecture, behavior, and conventions; avoid unrelated refactoring.
+- Do not silently invent API contracts or database fields; confirm from existing code and update connected backend/frontend code together.
+- **Minor details** that do not change the approved architecture or scope may be handled without asking for approval on every line.
+- **Significant issues or scope changes** (architectural changes, unexpected constraints, or expanding scope) require stopping, explaining why, and obtaining approval before proceeding.
+- Briefly explain key technical decisions so the developer can learn from them.
+
+### 6. Verification & Diff Review
+- Run relevant tests, type checks, linting, and builds (see [Testing & Verification](#testing--verification)).
+- Inspect the final `git diff` and `git status` to confirm changes are minimal, scoped, and clean.
+- Prepare the final report following [Final Response Format](#final-response-format).
+
+## Repository Safety & Change Control
+
+- Check `git status` before starting any task.
+- Never overwrite or discard unrelated uncommitted changes.
+- Never run destructive Git commands (e.g., `git reset --hard`, `git clean`, force push, history rewrites) without explicit approval.
+- Never amend existing commits unless explicitly requested.
+- Never run database resets or destructive migrations without explicit approval; inspect `git status` and confirm scope first.
+- Do not install dependencies or modify lockfiles unless required for the approved task. Explain why any new dependency is needed before adding it.
+- Never edit generated files manually (including `backend/src/generated/prisma/`); update source files (e.g., `backend/prisma/schema.prisma`) and regenerate via the project toolchain.
+- Do not commit automatically unless explicitly asked.
+- Never run `git add .` blindly; stage specific files to avoid committing unrelated changes, secrets, `.env` files, or generated artifacts.
+
+## Architecture & Coding Conventions
+
+### Core Principles
+- Reuse the backend feature-module flow: `DTO/schema → routes → controller → service → repository`.
+- Keep shared concerns centralized: authentication, authorization, error handling, environment config, and date/time helpers.
+- Put pure streak and statistics calculations in testable functions with zero Express or database dependencies.
+- Keep environment variables read/validated centrally instead of hard-coding URLs, secrets, credentials, or ports.
+
+### API Conventions
+- Prefix all new API routes with `/api/v1` (e.g., `/api/v1/habits`).
+- Treat existing `/auth` routes as legacy/compatibility details. Do not add new legacy routes or migrate existing routes casually—inspect frontend proxy/reverse-proxy and Nginx configuration first.
+- Use REST resource design and derive ownership from the authenticated user context.
+- Paginated list endpoints should accept `page` and `limit`.
+- Return all errors using one centralized JSON shape (covering `400`, `401`, `403`, `404`, `409`, and `500`; avoid ad hoc responses):
 
   ```json
   {
@@ -59,143 +125,158 @@ The project is not complete: many backend feature folders and frontend pages/com
   }
   ```
 
-- Keep validation errors clear and stable; map Zod/DTO failures to 400-level errors through the centralized error handler.
-- Authentication is cookie/JWT based. Access and refresh cookies must remain HttpOnly in production; do not log tokens or secrets.
-- Apply `requireAuth`/equivalent authorization before feature mutations and verify resource ownership.
+- Map Zod/DTO validation failures to `400`-level errors via the centralized error handler with clear, stable codes.
 
-## Data and date rules
+### Authentication & Security
+- Cookie/JWT-based auth. Preserve existing password hashing, refresh-token behavior, and login rate limiting unless a task intentionally changes them.
+- Access and refresh cookies must remain `HttpOnly` in production.
+- Never log tokens, passwords, or secrets.
+- Always enforce authentication (`requireAuth` or equivalent) and resource ownership on the backend before mutations—never rely on frontend-only authorization checks.
 
-- PostgreSQL and Prisma are the database of record.
-- Store check-in dates as calendar dates, not timestamps representing server instants.
-- Store timezone as an IANA identifier. Detect a timezone automatically where appropriate, allow manual changes, persist the selected value, and validate it.
-- Changing timezone must not shift or rewrite stored calendar dates. It changes only how "today", allowed historical windows, and end-of-day/grace boundaries are interpreted for the user.
-- Derive "today" and day boundaries using the user's timezone, not the backend/server timezone. Be explicit about DST and midnight-transition behavior in tests and implementation.
-- Historical check-ins are immutable calendar-day facts; timezone changes must not reinterpret or move those dates. Streak calculations should use the schedule effective for each date (persist schedule history/effective schedule where needed); do not silently apply a newly changed schedule retroactively to unrelated history.
-- A check-in may be selected for today plus 7 preceding calendar days (8 calendar days total, per project decision). Future dates and dates older than today minus 7 are invalid.
-- Repeated check-in requests must not create duplicates; removal/toggling must be idempotent where applicable.
-- Backend owns streak/stat calculations; frontend renders returned values only.
-- Unscheduled weekdays do not break or increase a streak.
-- Missing a scheduled day breaks the streak only after that day ends.
-- If yesterday was completed and today is still in progress, keep the streak active/grace period.
-- Completing a scheduled day increases the streak by one.
-- A streak is the count of consecutive successfully completed scheduled days, skipping unscheduled days. Track current streak, longest streak, and completion rate separately.
+### Data, Calendar Dates, Timezones & Streaks
+- **Database of record:** PostgreSQL via Prisma 7.
+- **Calendar dates:** Store check-in dates as calendar dates, not timestamps representing server instants.
+- **Timezones:** Store user timezone as a validated IANA identifier. Auto-detect where appropriate, allow manual changes, and persist the selected value.
+- **Immutability:** Historical check-ins are immutable calendar-day facts. Changing timezone must never shift or rewrite stored dates—it only changes how "today", the allowed check-in window, and end-of-day/grace boundaries are interpreted.
+- **Day boundaries:** Derive "today" and day boundaries from the user's timezone, not the server timezone. Handle DST and midnight transitions explicitly in implementation and tests.
+- **Check-in window:** Users may select **today plus the 7 preceding calendar days** (8 calendar days total). Future dates and dates older than `today - 7` are invalid.
+- **Idempotency:** Repeated check-in requests must not create duplicates; removal/toggling must be idempotent where applicable.
+- **Effective schedules:** Streak calculations must use the schedule effective on each date (persist schedule history where needed); never silently apply a newly changed schedule retroactively to unrelated history.
+- **Streak rules** (calculated strictly by the backend; frontend renders returned values only):
+  - A streak counts consecutive completed scheduled days, skipping unscheduled days.
+  - Unscheduled weekdays neither break nor increment a streak.
+  - Missing a scheduled day breaks the streak only after that day ends.
+  - Grace period: if yesterday was completed and today is still in progress, keep the streak active.
+  - Completing a scheduled day increments the streak by one.
+  - Track **current streak**, **longest streak**, and **completion rate** separately.
 
-## Backend guidelines
+### Backend Guidelines
+- Runtime: Express 5, TypeScript ESM (`"type": "module"`), Prisma 7, PostgreSQL.
+- Follow the `api/<feature>` structure, centralized error handling, and pure calculation helpers described above.
+- Validate environment variables centrally and keep `.env.example` synchronized.
+- Add Swagger JSDoc annotations near actual Express routes/controllers and gate Swagger UI by environment policy.
 
-- Runtime: Express 5, TypeScript ESM (`"type": "module"`), Prisma 7/PostgreSQL.
-- Follow existing `api/<feature>` structure: DTO, routes, controller, service, repository.
-- Put pure streak/stat calculations in testable functions that do not depend on Express or the database.
-- Do not put authorization checks only in the frontend.
-- Add centralized 401/403/404/400/409/500 handling and avoid ad hoc response formats.
-- Preserve password hashing and HttpOnly refresh/access cookie behavior.
-- Keep login attempts rate-limited.
-- Environment variables should be read/validated centrally and documented in `.env.example`.
-- Add Swagger JSDoc annotations near the real Express routes/controllers and expose Swagger UI only according to environment policy.
-
-## Frontend guidelines
-
+### Frontend Guidelines
 - Runtime: Vite, React, React Router, TypeScript.
-- Keep feature code under `frontend/src/features/<feature>` and route screens under `frontend/src/pages`.
-- Use shared API/client helpers and existing auth/hooks patterns; do not duplicate base URL/cookie configuration.
-- Loading, error, empty, and unauthorized states are required for data screens.
-- Check-in UI should optimistically update and roll back on failure.
-- Adapt to mobile/desktop and provide keyboard-operable controls, visible focus, labels, and accessible status feedback.
-- Do not calculate streaks or authoritative statistics on the frontend.
-- UI may follow the provided mockups broadly; exact pixel identity is not specified.
+- Organize feature code under `frontend/src/features/<feature>` and route screens under `frontend/src/pages`.
+- Use shared API/client helpers and existing auth/hook patterns; do not duplicate base URL or cookie configuration.
+- Provide loading, error, empty, and unauthorized states on data screens.
+- Optimistically update check-in UI and roll back on failure.
+- Support mobile and desktop layouts with keyboard-operable controls, visible focus indicators, labels, and accessible status feedback.
+- Never calculate streaks or authoritative statistics on the frontend.
+- Follow provided mockups broadly; exact pixel identity is not required.
 
-## Testing
+## Testing & Verification
 
-Mandatory backend tests:
+Distinguish clearly between three test categories—do **not** force unrelated integration or frontend tests into every task:
 
-- Vitest unit tests for streak calculation must cover:
-  - daily habits;
-  - selected/scheduled days;
-  - skipped unscheduled days;
-  - missed scheduled days;
-  - schedule changes;
-  - today-not-yet-completed grace behavior;
-  - midnight/timezone transitions;
-  - month/year boundaries;
-  - DST or timezone-date boundary behavior where applicable.
-- At least five streak cases are required, with the edge cases above included as applicable.
-- A test proving one user cannot modify another user's habit.
-- Critical backend integration/API flows using Vitest + Supertest where practical.
+1. **Mandatory project tests** (required for overall project completeness):
+   - Vitest unit tests for streak calculation (at least 5 cases) covering:
+     - daily habits;
+     - selected/scheduled days;
+     - skipped unscheduled days;
+     - missed scheduled days;
+     - schedule changes;
+     - today-not-yet-completed grace behavior;
+     - midnight/timezone transitions;
+     - month/year boundaries;
+     - DST or timezone-date boundary behavior where applicable.
+   - A test proving one user cannot modify another user's habit.
+   - Critical backend integration/API flows using Vitest + Supertest where practical.
+2. **Task-relevant tests** (required for every approved implementation task):
+   - Test the actual changed behavior and important edge cases.
+   - Verify authorization and resource ownership whenever endpoints or data access change.
+3. **Optional tests** (beneficial, not blocking current priority):
+   - Frontend tests are optional; backend correctness comes first.
 
-Frontend tests are optional for the current priority. Backend correctness comes first.
+**Verification rules:**
+- Run the smallest relevant set of tests, type checks, linting, and builds after changes.
+- Report the exact commands executed and their real outcomes, explicitly separating **passed**, **failed**, **skipped**, and **could not be executed**.
+- Never claim something was tested or works without actually verifying it.
 
-Run the smallest relevant test/lint/build command after changes.
+## Documentation, Environment, Seeds & Swagger
+
+### Documentation Maintenance
+- Update only documentation relevant to the task; avoid unrelated documentation edits.
+- Keep `.env.example`, seed data, API docs, and `README.md` synchronized when affected by your changes.
+
+### Environment & Secrets
+- Never commit `.env` files, real credentials, tokens, or private keys.
+- Keep `.env.example` synchronized with required variables without copying real secrets into it.
+- Before adding variables, inspect `backend/.env.example`, `backend/src/shared/config/*`, and Docker Compose env handling.
+
+### Seed Data & Demo Accounts
+- Provide 4 demo users with distinct emails and the shared documented test password `123456789` (demo names may be chosen by the implementing agent).
+- Create demo habits and check-in history for all 4 users with no real/private data.
+- Make seeds repeatable or clearly resettable, and document credentials in `README.md`.
+
+### Swagger / OpenAPI
+- Use `swagger-jsdoc` + `swagger-ui-express` without altering the Express architecture.
+- Generate documentation from JSDoc annotations near actual routes/controllers.
+- Keep schemas/DTO names and descriptions synchronized with real request/response behavior.
+- Do not claim Swagger is complete until routes, schemas, auth security, and UI are actually wired.
+
+### README & Delivery
+When finalizing the project, ensure `README.md` documents:
+- prerequisites and setup;
+- Docker and local run commands;
+- environment variables;
+- demo test accounts and password;
+- architecture and accepted decisions;
+- implemented vs. known incomplete work;
+- migration and seed commands;
+- Swagger URL (if enabled).
 
 ## Commands
 
-Run commands from the directories indicated unless the project scripts change.
+Run from the indicated directory unless project scripts change. Only run `npm install` when required for the approved task.
 
-Backend:
-
-- `cd backend && npm install`
+**Backend:**
 - `cd backend && npm run build`
 - `cd backend && npm test`
-- Prisma commands should be run only after checking the installed Prisma 7 setup/configuration.
+- `cd backend && npm install` *(only when needed)*
+- Prisma commands: inspect the installed Prisma 7 config/setup before running.
 
-Frontend:
-
-- `cd frontend && npm install`
+**Frontend:**
 - `cd frontend && npm run dev`
 - `cd frontend && npm run build`
 - `cd frontend && npm run lint`
+- `cd frontend && npm install` *(only when needed)*
 
-Docker Compose:
-
+**Docker Compose** (paths relative to `docker/docker-compose.yml`; inspect it and env files before changing services, ports, or DB variables):
 - `cd docker && docker compose up --build -d`
 - `cd docker && docker compose ps`
 - `cd docker && docker compose down`
 
-Compose paths are relative to `docker/docker-compose.yml`; inspect that file and env files before changing service names, ports, or database variables.
+## Final Response Format
 
-## Environment and secrets
+After completing an approved task and running verification, structure your response with:
 
-- Use environment variables rather than hard-coded URLs, secrets, database credentials, or ports.
-- Do not commit `.env`, real credentials, tokens, or private keys.
-- Keep `.env.example` synchronized with required variables, but do not copy real secrets into it.
-- The backend currently includes auth/database environment configuration; inspect `backend/.env.example`, `backend/src/shared/config/*`, and Compose env handling before adding variables.
+1. **Implemented:** What changed.
+2. **Technical decisions:** Important decisions and their reasoning (brief, clear for learning).
+3. **Files changed:** Relevant files and their purpose.
+4. **Verification:** Exact commands run and real results (passed / failed / skipped / could not be executed).
+5. **Remaining issues:** Known limitations, blockers, or incomplete work.
+6. **Git commit:** A ready-to-copy Conventional Commit command staging only relevant files (never `git add .`).
 
-## Seed data and demo accounts
+### Conventional Commit Format
+```text
+<type>(<optional-scope>): <short description>
+```
+Both `<type>` and `<optional-scope>` must be lowercase English.
 
-Seed/demo requirements:
+Types:
+- `feat`: New functionality.
+- `fix`: Bug fixes.
+- `refactor`: Code restructuring without changing behavior.
+- `docs`: Documentation-only changes.
+- `test`: Adding or updating tests.
+- `chore`: Maintenance, dependencies, build configuration, CI.
+- `style`: Formatting without changing functionality.
+- `perf`: Performance improvements.
 
-- Four users with distinct emails and a shared documented test password: `123456789`.
-- Demo names may be selected by the implementing agent.
-- Create demo habits and history for all four users.
-- Seeded accounts must be documented in README with credentials and must not contain real/private data.
-- Seeds should be repeatable or clearly resettable.
-
-## Swagger/OpenAPI
-
-- Use `swagger-jsdoc` + `swagger-ui-express`.
-- Keep the existing Express architecture unchanged.
-- Generate documentation from JSDoc route annotations.
-- Keep schemas/DTO names and OpenAPI descriptions synchronized with actual request/response behavior.
-- Do not claim Swagger is complete until routes, schemas, auth security, and UI are actually wired.
-
-## README and delivery
-
-When finalizing the project, README should document:
-
-- prerequisites and setup;
-- Docker/local run commands;
-- environment variables;
-- test accounts/password;
-- architecture and accepted decisions;
-- implemented/known incomplete work;
-- migration/seed commands;
-- Swagger URL if enabled.
-
-Keep `.env.example`, seed data, and README accurate when adding configuration or demo accounts.
-
-## Commit and change safety
-
-- Create focused commits with Conventional Commit-style subjects.
-- Type for the Conventional Commit subject is lowercase.
-- Optional scope identifies a module/component, e.g. `feat(auth): ...`.
-- Do not commit unrelated changes, generated artifacts, secrets, or local `.env` files.
-- Before destructive operations or schema resets, inspect Git status and confirm scope. Never use broad recursive deletion or reset the worktree as a shortcut.
-- Do not amend an existing commit unless explicitly requested.
+Examples:
+- `feat(auth): implement refresh token rotation`
+- `fix(habits): prevent duplicate check-ins`
+- `test(stats): cover streak calculation edge cases`
+- `docs: update project setup instructions`

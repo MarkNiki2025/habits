@@ -6,7 +6,9 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/server.js",
-    "test": "vitest run src"
+    "test": "vitest run src",
+    "prisma:seed": "tsx prisma/seed.ts",
+    "db:seed": "prisma db seed"
   },
   "keywords": [],
   "author": "",

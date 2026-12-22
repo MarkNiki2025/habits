@@ -30,3 +30,22 @@ docker compose down      # зупинити і видалити контейне
 docker compose down -v   # те саме + видалити volume, тобто стерти базу
 
 Найчастіше спершу падає бекенд, бо не може підключитися до бази. Тоді у логах дивись на ECONNREFUSED (хост не db або база ще не готова) чи password authentication failed (не збігаються дані з .env).
+
+## Demo seed
+
+From `backend/`:
+
+```bash
+npm run db:seed
+```
+
+The seed resets only these seed-managed accounts and recreates their demo habits and check-in history:
+
+| Name | Email | Password |
+| --- | --- | --- |
+| Olena | `olena@example.com` | `123456789` |
+| Andrii | `andrii@example.com` | `123456789` |
+| Maria | `maria@example.com` | `123456789` |
+| Maksym | `maksym@example.com` | `123456789` |
+
+Each account has 2 demo habits and 60 calendar days of scheduled check-in history. Re-running the seed resets only those four accounts.

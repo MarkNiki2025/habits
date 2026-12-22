@@ -1,10 +1,11 @@
+
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAuthStore } from '@/features/auth/authStore';
 import { getSchedule } from '@/features/habits/getSchedule';
 import { HabitIcon } from '@/features/habits/components/HabitIcon';
 import { archiveHabit } from '@/features/habits/habitsApi';
-import { useHabit } from '@/features/habits/useHabit';
+import { useHabit } from '@/features/habits/hooks/useHabit';
 import { Calendar } from '@/features/stats/components/Calendar';
 import { StatCard } from '@/features/stats/components/StatCard';
 import { useHabitActivity } from '@/features/stats/useHabitActivity';
@@ -13,6 +14,7 @@ import { Button } from '@/shared/components/Button';
 import { Modal } from '@/shared/components/Modal';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { getCalendarDateInTimezone, getWeekdayIndex } from '@/shared/utils/dateHelpers';
+import { HabitFormModal } from '@/features/habits/components/HabitForm';
 
 export default function HabitDetailPage() {
   const { id = '' } = useParams();
@@ -20,7 +22,7 @@ export default function HabitDetailPage() {
   const user = useAuthStore((state) => state.user);
   const timezone = user?.timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
   const today = getCalendarDateInTimezone(new Date(), timezone);
-
+  const [isEditOpen, setIsEditOpen] = useState(false);
   const { habit, isLoading, error, reload } = useHabit(id);
   const activity = useHabitActivity(id, today);
 
@@ -88,7 +90,7 @@ export default function HabitDetailPage() {
                 <span className="truncate">{habit.name}</span>
               </h1>
               <div className="flex gap-2">
-                <Button variant="secondary" disabled>Редагувати</Button>
+                <Button variant="secondary" onClick={() => setIsEditOpen(true)}>Редагувати</Button>
                 <Button variant="secondary" onClick={() => setIsConfirmOpen(true)}>В архів</Button>
               </div>
             </div>
@@ -120,7 +122,18 @@ export default function HabitDetailPage() {
           </>
         ) : null}
       </main>
-
+      {habit && (
+        <HabitFormModal
+          open={isEditOpen}
+          habit={habit}
+          onClose={() => setIsEditOpen(false)}
+          onSaved={() => {
+            setIsEditOpen(false);
+            reload();
+            activity.reload();
+          }}
+        />
+      )}
       <Modal
         open={isConfirmOpen}
         onClose={closeConfirm}

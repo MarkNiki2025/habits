@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAuthStore } from '@/features/auth/authStore';
 import { useCheckins } from '@/features/checkins/useCheckins';
 import { HabitList } from '@/features/habits/components/HabitList';
-import { useHabits } from '@/features/habits/useHabits';
+import { useHabits } from '@/features/habits/hooks/useHabits';
 import { AppHeader } from '@/shared/components/AppHeader';
 import { Button } from '@/shared/components/Button';
 import { useStreaks } from '@/features/stats/useStreaks';

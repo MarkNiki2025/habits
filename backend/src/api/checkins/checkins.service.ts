@@ -1,6 +1,6 @@
 
 import { db } from "../../shared/config/db.js";
-import { HttpError } from "../../shared/errors.js";
+import { HttpError } from "../../shared/utils/errors.js";
 
 import {
   addCalendarDays,

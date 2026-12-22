@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 import { verifyAccess } from "../../api/auth/utils/jwt.js";
-import { HttpError } from "../errors.js";
+import { HttpError } from "../utils/errors.js";
 
 declare global {
   namespace Express {

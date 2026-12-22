@@ -1,3 +1,4 @@
+// ЕММММММ ии ну це цей опис брікпоінтів.
 export const openApiDocument = {
   openapi: "3.1.0",
   info: {

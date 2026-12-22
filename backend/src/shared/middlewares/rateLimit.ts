@@ -1,5 +1,5 @@
 import { rateLimit } from "express-rate-limit";
-import { apiError } from "../errors.js";
+import { apiError } from "../utils/errors.js";
 
 export const authRateLimit = rateLimit({
   windowMs: 15 * 60 * 1000,

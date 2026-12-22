@@ -1,5 +1,5 @@
 import type { RequestHandler } from "express";
-import { HttpError } from "../../shared/errors.js";
+import { HttpError } from "../../shared/utils/errors.js";
 import { habitStats } from "./stats.service.js";
 
 function routeParam(value: string | string[]): string {

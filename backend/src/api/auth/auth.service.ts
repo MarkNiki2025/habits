@@ -4,7 +4,7 @@ import type { AuthUserResponseDto } from "./dto/response.dto.js";
 import { comparePassword, hashPassword } from "./utils/password.js";
 import { verifyAccess, hashToken,verifyRefresh,signAccess,signRefresh } from "./utils/jwt.js";
 import { REFRESH_TIME } from "./constants.js";
-import { HttpError } from "../../shared/errors.js";
+import { HttpError } from "../../shared/utils/errors.js";
 
 function toAuthUser(user: {
   id: string;

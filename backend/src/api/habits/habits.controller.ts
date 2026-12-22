@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 import { ZodError } from "zod";
-import { HttpError } from "../../shared/errors.js";
+import { HttpError } from "../../shared/utils/errors.js";
 import {
   createHabit,
   getHabit,

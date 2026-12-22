@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom';
 import { CheckinCircle } from '@/features/checkins/CheckinCircle';
 import { HabitIcon } from '@/features/habits/components/HabitIcon';
 import { Card } from '@/shared/components/Card';
+import { GripVertical } from 'lucide-react';
+import type { RefCallback } from 'react';
+
 
 type HabitCardProps = {
   title: string;
@@ -12,6 +15,7 @@ type HabitCardProps = {
   checked?: boolean;
   onToggle?: () => void;
   to?: string;
+  dragHandleRef?: RefCallback<HTMLButtonElement>;
 };
 
 export function HabitCard({
@@ -23,7 +27,9 @@ export function HabitCard({
   checked = false,
   onToggle,
   to,
+  dragHandleRef
 }: HabitCardProps) {
+
   return (
     <Card
       className={`relative flex-row! items-center gap-3! border-indigo-100! p-3.5! shadow-none! ${to ? 'hover:border-indigo-300!' : ''} ${checked ? 'opacity-60' : ''}`}
@@ -47,7 +53,16 @@ export function HabitCard({
         </h3>
         <p className="m-0 mt-1 text-xs text-indigo-900/60">{schedule}</p>
       </div>
-
+      {dragHandleRef && (
+        <button
+          ref={dragHandleRef}
+          type="button"
+          className="relative z-10 grid size-9 shrink-0 place-items-center rounded-lg text-indigo-400 hover:bg-indigo-50 hover:text-indigo-700 active:cursor-grabbing"
+          aria-label={`Перетягнути ${title}`}
+        >
+          <GripVertical size={20} />
+        </button>
+      )}
       {streak !== undefined && (
         <span className="shrink-0 text-sm font-bold text-orange-600">
           <span aria-hidden="true">🔥 </span>

@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@dnd-kit/helpers": "^0.5.4",
+    "@dnd-kit/react": "^0.5.4",
     "@hookform/resolvers": "^7.0.24",
     "@react-router/dev": "^8.5.5",
     "@react-router/node": "^8.5.5",

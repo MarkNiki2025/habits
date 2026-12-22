@@ -68,8 +68,8 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="relative grid min-h-svh place-items-center overflow-y-auto bg-linear-to-br from-[#f0f4eb] via-[#f7f8f3] to-[#eee1c9] px-4 py-3 text-[#20231f] sm:py-6">
-      <Card className="w-full max-w-110 gap-0 rounded-[20px] border-[#e0e3da]/90 bg-white/95 px-5 py-5 shadow-[0_24px_70px_rgba(44,53,39,0.09),0_3px_10px_rgba(44,53,39,0.03)] sm:px-7.5 sm:py-6">
+    <main className="relative grid min-h-svh place-items-center overflow-y-auto bg-linear-to-br from-indigo-50 via-surface to-indigo-100 px-4 py-3 text-indigo-950 sm:py-6">
+      <Card className="w-full max-w-110 gap-0 rounded-[20px] border-[#e0e3da]/90 bg-surface/95 px-5 py-5 shadow-[0_24px_70px_rgba(44,53,39,0.09),0_3px_10px_rgba(44,53,39,0.03)] sm:px-7.5 sm:py-6">
         <div className="flex items-center gap-2.5 text-[19px] font-bold tracking-[-0.7px]">
           <span className="grid size-7.75 place-items-center rounded-[11px] bg-[#4b694f] text-xl font-bold leading-none text-white" aria-hidden="true">h</span>
           <span>habitly</span>
@@ -77,7 +77,7 @@ export default function LoginPage() {
 
         <CardHeader className="mt-0 gap-0">
           <p className="mb-2.5 text-[10px] font-bold tracking-[1.65px] text-[#4b694f]">WELCOME BACK</p>
-          <CardTitle className="max-w-85 font-[inherit] text-[clamp(27px,6vw,32px)] leading-[1.12] font-semibold tracking-[-1.7px] text-[#20231f]" id="login-title">
+          <CardTitle className="max-w-85 font-[inherit] text-[clamp(27px,6vw,32px)] leading-[1.12] font-semibold tracking-[-1.7px] text-indigo-950" id="login-title">
             Good to see you again.
           </CardTitle>
           <CardDescription className="mt-2 text-sm leading-relaxed text-[#797d75]">

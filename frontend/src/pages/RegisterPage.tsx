@@ -53,8 +53,8 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="relative grid h-svh place-items-center overflow-hidden bg-linear-to-br from-[#f0f4eb] via-[#f7f8f3] to-[#eee1c9] p-1.5 text-[#20231f] sm:p-2">
-      <Card className="max-h-full w-full max-w-110 gap-0 overflow-y-auto rounded-[20px] border-[#e0e3da]/90 bg-white/95 px-4 py-2.5 shadow-[0_24px_70px_rgba(44,53,39,0.09),0_3px_10px_rgba(44,53,39,0.03)] sm:px-6 sm:py-3">
+    <main className="relative grid h-svh place-items-center overflow-hidden bg-linear-to-br from-indigo-50 via-surface to-indigo-100 p-1.5 text-indigo-950 sm:p-2">
+      <Card className="max-h-full w-full max-w-110 gap-0 overflow-y-auto rounded-[20px] border-[#e0e3da]/90 bg-surface/95 px-4 py-2.5 shadow-[0_24px_70px_rgba(44,53,39,0.09),0_3px_10px_rgba(44,53,39,0.03)] sm:px-6 sm:py-3">
         <div className="flex items-center gap-2.5 text-[19px] font-bold tracking-[-0.7px]">
           <span className="grid size-6.5 place-items-center rounded-[9px] bg-[#4b694f] text-base font-bold leading-none text-white" aria-hidden="true">h</span>
           <span>habitly</span>
@@ -62,7 +62,7 @@ export default function RegisterPage() {
 
         <CardHeader className="mt-2 gap-0">
           <p className="mb-1 text-[9px] font-bold tracking-[1.5px] text-[#4b694f]">GET STARTED</p>
-          <CardTitle className="font-[inherit] text-[clamp(23px,5vw,27px)] leading-[1.05] font-semibold tracking-[-1.2px] text-[#20231f]" id="register-title">
+          <CardTitle className="font-[inherit] text-[clamp(23px,5vw,27px)] leading-[1.05] font-semibold tracking-[-1.2px] text-indigo-950" id="register-title">
             Create your account.
           </CardTitle>
           <CardDescription className="mt-1 text-xs leading-snug text-[#797d75]">Start with one small step.</CardDescription>

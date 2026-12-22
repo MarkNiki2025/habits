@@ -9,9 +9,9 @@ import {
 
 function AuthLoadingScreen() {
   return (
-    <main className="grid min-h-svh place-items-center bg-linear-to-br from-[#f0f4eb] via-[#f7f8f3] to-[#eee1c9] px-4 text-[#20231f]">
+    <main className="grid min-h-svh place-items-center bg-linear-to-br from-indigo-50 via-surface to-indigo-100 px-4 text-indigo-950">
       <div
-        className="flex items-center gap-3 rounded-2xl border border-[#e0e3da]/90 bg-white/95 px-6 py-4 text-sm font-medium shadow-[0_12px_32px_rgba(44,53,39,0.08)]"
+        className="flex items-center gap-3 rounded-2xl border border-[#e0e3da]/90 bg-surface/95 px-6 py-4 text-sm font-medium shadow-[0_12px_32px_rgba(44,53,39,0.08)]"
         role="status"
         aria-live="polite"
       >
@@ -29,12 +29,12 @@ function AuthErrorScreen() {
   const initError = useAuthStore((state) => state.initError);
 
   return (
-    <main className="grid min-h-svh place-items-center bg-linear-to-br from-[#f0f4eb] via-[#f7f8f3] to-[#eee1c9] px-4 text-[#20231f]">
+    <main className="grid min-h-svh place-items-center bg-linear-to-br from-indigo-50 via-surface to-indigo-100 px-4 text-indigo-950">
       <div
-        className="w-full max-w-md rounded-[20px] border border-[#e0e3da]/90 bg-white/95 p-6 text-center shadow-[0_24px_70px_rgba(44,53,39,0.09),0_3px_10px_rgba(44,53,39,0.03)]"
+        className="w-full max-w-md rounded-[20px] border border-[#e0e3da]/90 bg-surface/95 p-6 text-center shadow-[0_24px_70px_rgba(44,53,39,0.09),0_3px_10px_rgba(44,53,39,0.03)]"
         role="alert"
       >
-        <h1 className="text-lg font-semibold text-[#20231f]">
+        <h1 className="text-lg font-semibold text-indigo-950">
           Could not verify your session
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-[#797d75]">

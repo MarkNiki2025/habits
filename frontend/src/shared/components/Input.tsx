@@ -37,7 +37,7 @@ export function Input({
         aria-invalid={error ? true : ariaInvalid}
         aria-describedby={[describedBy, messageId].filter(Boolean).join(' ') || undefined}
         className={classes(
-          `h-10 w-full rounded-lg border bg-white px-3 text-sm text-gray-900 shadow-sm transition-colors placeholder:text-gray-400 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
+          `h-10 w-full rounded-lg border bg-surface px-3 text-sm text-gray-900 shadow-sm transition-colors placeholder:text-gray-400 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
             error
               ? 'border-red-600 focus-visible:outline-red-600'
               : 'border-gray-200 focus-visible:outline-gray-900'

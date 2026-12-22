@@ -24,7 +24,7 @@ export function WeekStrip({ dates, selectedDate, onSelect }: WeekStripProps) {
             className={`h-13! min-w-0 flex-col gap-0.5! rounded-xl! px-0! shadow-none! ${
               isSelected
                 ? 'bg-indigo-500! text-white!'
-                : 'bg-white! text-indigo-900/70! hover:bg-indigo-50!'
+                : 'bg-surface! text-indigo-900/70! hover:bg-indigo-50!'
             }`}
           >
             <span className="text-xs capitalize">{weekdayFormatter.format(day)}</span>

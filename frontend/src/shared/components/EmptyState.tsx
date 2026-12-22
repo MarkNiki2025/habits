@@ -21,7 +21,7 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div
-      className={classes('flex flex-col items-center gap-3 rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-12 text-center text-gray-900', className)}
+      className={classes('flex flex-col items-center gap-3 rounded-2xl border border-dashed border-gray-300 bg-surface px-6 py-12 text-center text-gray-900', className)}
       {...props}
     >
       {icon && (

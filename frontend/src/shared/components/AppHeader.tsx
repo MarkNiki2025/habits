@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { logoutUser } from '@/features/auth/authSession';
 import { useAuthStore } from '@/features/auth/authStore';
 import { Button } from '@/shared/components/Button';
+import { ThemeToggle } from './ThemeToggle';
 
 const links = [
   { to: '/', label: 'Сьогодні' },
@@ -22,7 +23,7 @@ export function AppHeader() {
   }
 
   return (
-    <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-indigo-100 bg-white px-5 py-3 text-sm">
+    <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-indigo-100 bg-surface px-5 py-3 text-sm">
       <span className="font-bold text-indigo-500">
         <span aria-hidden="true">◔ </span>Streaky
       </span>
@@ -43,6 +44,7 @@ export function AppHeader() {
       </nav>
 
       <div className="ml-auto flex items-center gap-1 text-indigo-900/70">
+        <ThemeToggle />
         {userName && <span className="max-w-32 truncate">{userName} ·</span>}
         <Button
           variant="ghost"

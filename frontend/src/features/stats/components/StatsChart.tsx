@@ -2,7 +2,7 @@ import type { ApexOptions } from 'apexcharts';
 import Chart from 'react-apexcharts';
 
 const options: ApexOptions = {
-  chart: { toolbar: { show: false } },
+  chart: { toolbar: { show: false }, foreColor: '#8b89a6' },
   colors: ['#8b73fa'],
   plotOptions: { bar: { borderRadius: 6, columnWidth: '75%' } },
   dataLabels: { enabled: false },

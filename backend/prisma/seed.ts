@@ -1,6 +1,11 @@
 import bcrypt from "bcrypt";
 import { db } from "../src/shared/config/db.js"
-import { addCalendarDays, parseCalendarDate, todayInTimezone, weekdayForCalendarDate } from "../src/shared/utils/calendar.js";
+import {
+  addCalendarDays,
+  parseCalendarDate,
+  todayInTimezone,
+  weekdayForCalendarDate,
+} from "../src/shared/utils/calendar.js";
 
 const DEMO_PASSWORD = "123456789";
 const seedUsers = [

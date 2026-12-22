@@ -96,7 +96,7 @@ export default function LoginPage() {
 
             <label className="mb-2 block text-xs font-semibold text-[#333830]" htmlFor="email">Email address</label>
             <input
-              className="h-11 w-full rounded-[10px] border border-[#e6e8e1] bg-white px-3.5 text-[13px] text-[#20231f] outline-none transition placeholder:text-[#a3a69f] focus:border-[#7c987e] focus:ring-[3px] focus:ring-[#4b694f]/10 aria-[invalid=true]:border-red-500"
+              className="h-11 w-full rounded-[10px] border border-[#e6e8e1] bg-white px-3.5 text-[13px] text-[#20231f] outline-none transition placeholder:text-[#a3a69f] focus:border-[#7c987e] focus:ring-[3px] focus:ring-[#4b694f]/10 aria-invalid:border-red-50"
               id="email"
               type="email"
               placeholder="you@example.com"
@@ -110,7 +110,7 @@ export default function LoginPage() {
             <label className="mt-3.5 mb-2 block text-xs font-semibold text-[#333830]" htmlFor="password">Password</label>
             <div className="relative">
               <input
-                className="h-11 w-full rounded-[10px] border border-[#e6e8e1] bg-white py-0 pr-[58px] pl-3.5 text-[13px] text-[#20231f] outline-none transition placeholder:text-[#a3a69f] focus:border-[#7c987e] focus:ring-[3px] focus:ring-[#4b694f]/10 aria-[invalid=true]:border-red-500"
+                className="h-11 w-full rounded-[10px] border border-[#e6e8e1] bg-white py-0 pr-14.5 pl-3.5 text-[13px] text-[#20231f] outline-none transition placeholder:text-[#a3a69f] focus:border-[#7c987e] focus:ring-[3px] focus:ring-[#4b694f]/10 aria-invalid:border-red-500"
                 id="password"
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Enter your password"

@@ -54,7 +54,7 @@ export default function RegisterPage() {
 
   return (
     <main className="grid h-svh place-items-center overflow-hidden bg-linear-to-br from-[#f0f4eb] via-[#f7f8f3] to-[#eee1c9] p-1.5 text-[#20231f] sm:p-2">
-      <Card className="max-h-full w-full max-w-[440px] gap-0 overflow-y-auto rounded-[20px] border-[#e0e3da]/90 bg-white/95 px-4 py-2.5 shadow-[0_24px_70px_rgba(44,53,39,0.09),0_3px_10px_rgba(44,53,39,0.03)] sm:px-6 sm:py-3">
+      <Card className="max-h-full w-full max-w-110 gap-0 overflow-y-auto rounded-[20px] border-[#e0e3da]/90 bg-white/95 px-4 py-2.5 shadow-[0_24px_70px_rgba(44,53,39,0.09),0_3px_10px_rgba(44,53,39,0.03)] sm:px-6 sm:py-3">
         <div className="flex items-center gap-2.5 text-[19px] font-bold tracking-[-0.7px]">
           <span className="grid size-6.5 place-items-center rounded-[9px] bg-[#4b694f] text-base font-bold leading-none text-white" aria-hidden="true">h</span>
           <span>habitly</span>
@@ -107,7 +107,7 @@ export default function RegisterPage() {
             <label className="mt-1.5 mb-1 block text-xs font-semibold text-[#333830]" htmlFor="password">Password</label>
             <div className="relative">
               <input
-                className={`${inputClassName} pr-[58px]`}
+                className={`${inputClassName} pr-14.5`}
                 id="password"
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Enter your password"

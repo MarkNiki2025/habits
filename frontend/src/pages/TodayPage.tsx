@@ -38,7 +38,7 @@ export default function TodayPage() {
 
         <CardContent className="mt-4 space-y-4">
           {user && (
-            <dl className="space-y-1.5 rounded-[12px] border border-[#e6e8e1] bg-[#f7f8f3] p-4 text-xs">
+            <dl className="space-y-1.5 rounded-xl border border-[#e6e8e1] bg-[#f7f8f3] p-4 text-xs">
               <div className="flex justify-between gap-4">
                 <dt className="font-semibold text-[#333830]">Email</dt>
                 <dd className="text-[#595e56]">{user.email}</dd>

@@ -11,7 +11,7 @@ function AuthLoadingScreen() {
   return (
     <main className="grid min-h-svh place-items-center bg-linear-to-br from-[#f0f4eb] via-[#f7f8f3] to-[#eee1c9] px-4 text-[#20231f]">
       <div
-        className="flex items-center gap-3 rounded-[16px] border border-[#e0e3da]/90 bg-white/95 px-6 py-4 text-sm font-medium shadow-[0_12px_32px_rgba(44,53,39,0.08)]"
+        className="flex items-center gap-3 rounded-2xl border border-[#e0e3da]/90 bg-white/95 px-6 py-4 text-sm font-medium shadow-[0_12px_32px_rgba(44,53,39,0.08)]"
         role="status"
         aria-live="polite"
       >

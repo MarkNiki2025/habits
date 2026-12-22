@@ -87,7 +87,7 @@ export default function RegisterPage() {
                 id="password"
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Enter your password"
-                autoComplete="current-password"
+                autoComplete="new-password"
                 aria-invalid={Boolean(errors.password)}
                 aria-describedby={errors.password ? 'password-error' : undefined}
                 {...register('password')}
@@ -111,7 +111,7 @@ export default function RegisterPage() {
 
         <CardFooter className="flex justify-between">
           <p className="m-0 text-center text-xs text-[#797d75]">
-            Allready have an account?{" "}
+            Already have an account?{" "}
             <Link className="font-semibold text-[#4b694f] hover:underline hover:underline-offset-4" to="/login">Sign in</Link>
           </p>
           <p className=" border-[#eff0eb] text-center text-[10px] tracking-[.35px] text-[#9a9d95]">Small steps. Strong habits.</p>

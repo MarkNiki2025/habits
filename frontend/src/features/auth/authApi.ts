@@ -1,12 +1,7 @@
 import apiClient from "@/shared/utils/apiClient";
+import type { User } from "@/shared/types";
 
-export type User = {
-  id: string;
-  email: string;
-  name: string;
-  timezone: string;
-  createdAt: string;
-};
+export type { User };
 
 type AuthResponse = {
   user: User;

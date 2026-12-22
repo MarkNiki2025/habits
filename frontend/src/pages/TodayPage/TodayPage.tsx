@@ -5,7 +5,7 @@ import { HabitList } from '@/features/habits/components/HabitList';
 import { useHabits } from '@/features/habits/hooks/useHabits';
 import { AppHeader } from '@/shared/components/AppHeader';
 import { Button } from '@/shared/components/Button';
-import { useStreaks } from '@/features/stats/useStreaks';
+import { useStreaks } from '@/features/stats/hooks/useStreaks';
 import {
   getCalendarDateInTimezone,
   getScheduleText,

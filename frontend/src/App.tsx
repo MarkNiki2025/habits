@@ -2,11 +2,12 @@ import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { initializeAuth } from "@/features/auth/authSession";
 import { GuestRoute, ProtectedRoute } from "@/features/auth/RouteGuards";
-import LoginPage from "@/pages/LoginPage/LoginPage";
-import RegisterPage from "@/pages/RegisterPage/RegisterPage";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "@/pages/RegisterPage";
 import TodayPage from "@/pages/TodayPage/TodayPage";
-import HabitDetailPage from "@/pages/HabitDetailPage/HabitDetailPage.tsx";
-import HabitsPage from "@/pages/HabitsPage/HabitsPage";
+import HabitDetailPage from "@/pages/HabitDetailPage";
+import HabitsPage from "@/pages/HabitsPage";
+import StatsPage from "@/pages/StatsPage";
 
 export default function App() {
   useEffect(() => {
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/habits" element={<HabitsPage />} />
           <Route path="/habits/:id" element={<HabitDetailPage />} />
           <Route path="/habits/new" element={<HabitsPage />} />
+          <Route path="/stats" element={<StatsPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

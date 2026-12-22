@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { login, register, getMe, logout,refresh } from "./auth.service.js";
-import { loginSchema, registerSchema } from "./dto/auth.dto.js";
+import { loginSchema, registerSchema } from "./dto/request.dto.js";
 import { z } from "zod"
 import { ACCESS_TIME, REFRESH_TIME } from "./constants.js";
 

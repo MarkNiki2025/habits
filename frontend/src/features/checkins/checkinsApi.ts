@@ -16,3 +16,14 @@ export async function createCheckIn(habitId: string, date: string): Promise<Chec
 export async function deleteCheckIn(habitId: string, date: string): Promise<void> {
   await apiClient.delete(`/api/v1/habits/${habitId}/check-ins/${date}`);
 }
+
+export async function listCheckInsInRange(
+  habitId: string,
+  from: string,
+  to: string,
+): Promise<CheckIn[]> {
+  const response = await apiClient.get<CheckIn[]>(`/api/v1/habits/${habitId}/check-ins`, {
+    params: { from, to },
+  });
+  return response.data;
+}

@@ -15,7 +15,7 @@ CREATE TABLE "Habit" (
 
 -- CreateTable
 CREATE TABLE "HabitScheduleVersion" (
-    "id" TEXT NOT NOT NULL,
+    "id" TEXT NOT NULL,
     "habitId" TEXT NOT NULL,
     "daysOfWeek" INTEGER[],
     "effectiveFrom" DATE NOT NULL,
@@ -28,7 +28,7 @@ CREATE TABLE "HabitScheduleVersion" (
 -- CreateTable
 CREATE TABLE "CheckIn" (
     "id" TEXT NOT NULL,
-    "habitId" TEXT NOT NOT NULL,
+    "habitId" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "date" DATE NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,

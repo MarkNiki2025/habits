@@ -1,13 +1,10 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { logoutUser } from '@/features/auth/authSession';
 import { useAuthStore } from '@/features/auth/authStore';
 import { useCheckins } from '@/features/checkins/useCheckins';
 import { HabitList } from '@/features/habits/HabitList';
 import { useHabits } from '@/features/habits/useHabits';
 import { AppHeader } from '@/shared/components/AppHeader';
 import { Button } from '@/shared/components/Button';
-import type { Habit } from '@/shared/types';
 import { useStreaks } from '@/features/stats/useStreaks';
 import {
   getCalendarDateInTimezone,
@@ -17,17 +14,10 @@ import {
 } from '@/shared/utils/dateHelpers';
 import { DaySummary } from './components/DaySummary';
 import { WeekStrip } from './components/WeekStrip';
-
-function getSchedule(habit: Habit, date: string) {
-  return [...(habit.scheduleVersions ?? [])]
-    .sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom))
-    .find((version) => version.effectiveFrom.slice(0, 10) <= date);
-}
+import { getSchedule } from '@/features/habits/getSchedule';
 
 export default function TodayPage() {
-  const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const timezone = user?.timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
   const today = getCalendarDateInTimezone(new Date(), timezone);
@@ -59,12 +49,6 @@ export default function TodayPage() {
   const isLoading = habits.isLoading || checkins.isLoading;
   const error = habits.error ?? checkins.error;
 
-  async function handleLogout() {
-    setIsLoggingOut(true);
-    await logoutUser();
-    navigate('/login', { replace: true });
-  }
-
   function handleRetry() {
     habits.reload();
     checkins.reload();
@@ -72,11 +56,7 @@ export default function TodayPage() {
 
   return (
     <div className="min-h-svh bg-indigo-50/50 text-indigo-950">
-      <AppHeader
-        userName={user?.name}
-        onLogout={() => void handleLogout()}
-        isLoggingOut={isLoggingOut}
-      />
+      <AppHeader/>
 
       <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-5 py-4">
         <WeekStrip dates={getWeekDays(today)} selectedDate={selectedDate} onSelect={setSelectedDate} />

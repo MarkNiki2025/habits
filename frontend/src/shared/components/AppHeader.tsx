@@ -1,11 +1,8 @@
-import { NavLink } from 'react-router-dom';
+import { useState } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { logoutUser } from '@/features/auth/authSession';
+import { useAuthStore } from '@/features/auth/authStore';
 import { Button } from '@/shared/components/Button';
-
-type AppHeaderProps = {
-  userName?: string;
-  onLogout: () => void;
-  isLoggingOut?: boolean;
-};
 
 const links = [
   { to: '/', label: 'Сьогодні' },
@@ -13,7 +10,17 @@ const links = [
   { to: '/stats', label: 'Статистика' },
 ];
 
-export function AppHeader({ userName, onLogout, isLoggingOut = false }: AppHeaderProps) {
+export function AppHeader() {
+  const navigate = useNavigate();
+  const userName = useAuthStore((state) => state.user?.name);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  async function handleLogout() {
+    setIsLoggingOut(true);
+    await logoutUser();
+    navigate('/login', { replace: true });
+  }
+
   return (
     <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-indigo-100 bg-white px-5 py-3 text-sm">
       <span className="font-bold text-indigo-500">
@@ -41,7 +48,7 @@ export function AppHeader({ userName, onLogout, isLoggingOut = false }: AppHeade
           variant="ghost"
           size="sm"
           className="px-1! font-normal! text-indigo-900/70! shadow-none!"
-          onClick={onLogout}
+          onClick={() => void handleLogout()}
           disabled={isLoggingOut}
         >
           Вийти

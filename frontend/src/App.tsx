@@ -5,6 +5,8 @@ import { GuestRoute, ProtectedRoute } from "@/features/auth/RouteGuards";
 import LoginPage from "@/pages/LoginPage/LoginPage";
 import RegisterPage from "@/pages/RegisterPage/RegisterPage";
 import TodayPage from "@/pages/TodayPage/TodayPage";
+import HabitDetailPage from "@/pages/HabitDetailPage";
+import HabitsPage from "@/pages/HabitsPage/HabitsPage";
 
 export default function App() {
   useEffect(() => {
@@ -21,8 +23,9 @@ export default function App() {
 
         <Route element={<ProtectedRoute />}>
           <Route path="/" element={<TodayPage />} />
+          <Route path="/habits" element={<HabitsPage />} />
+          <Route path="/habits/:id" element={<HabitDetailPage />} />
         </Route>
-
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

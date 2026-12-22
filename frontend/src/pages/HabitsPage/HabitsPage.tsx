@@ -1,5 +1,5 @@
 import { getSchedule } from '@/features/habits/getSchedule';
-import { HabitList } from '@/features/habits/HabitList';
+import { HabitList } from '@/features/habits/components/HabitList';
 import { useHabits } from '@/features/habits/useHabits';
 import { useAuthStore } from '@/features/auth/authStore';
 import { AppHeader } from '@/shared/components/AppHeader';

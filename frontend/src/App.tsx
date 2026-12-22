@@ -5,7 +5,7 @@ import { GuestRoute, ProtectedRoute } from "@/features/auth/RouteGuards";
 import LoginPage from "@/pages/LoginPage/LoginPage";
 import RegisterPage from "@/pages/RegisterPage/RegisterPage";
 import TodayPage from "@/pages/TodayPage/TodayPage";
-import HabitDetailPage from "@/pages/HabitDetailPage";
+import HabitDetailPage from "@/pages/HabitDetailPage/HabitDetailPage.tsx";
 import HabitsPage from "@/pages/HabitsPage/HabitsPage";
 
 export default function App() {

@@ -15,10 +15,11 @@ import {
 import { DaySummary } from './components/DaySummary';
 import { WeekStrip } from './components/WeekStrip';
 import { getSchedule } from '@/features/habits/getSchedule';
+import { HabitFormModal } from '@/features/habits/components/HabitForm';
 
 export default function TodayPage() {
   const user = useAuthStore((state) => state.user);
-
+  const [isFormOpen, setIsFormOpen] = useState(false);
   const timezone = user?.timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
   const today = getCalendarDateInTimezone(new Date(), timezone);
   const [selectedDate, setSelectedDate] = useState(today);
@@ -48,18 +49,33 @@ export default function TodayPage() {
   const completedIds = scheduled.filter((habit) => checkins.checked[habit.id]).map((habit) => habit.id);
   const isLoading = habits.isLoading || checkins.isLoading;
   const error = habits.error ?? checkins.error;
-
+  const reload = habits.reload;
   function handleRetry() {
     habits.reload();
     checkins.reload();
   }
 
+  function closeForm() {
+    setIsFormOpen(false);
+  }
+
+  function openForm() {
+    setIsFormOpen(true);
+  }
+
   return (
     <div className="min-h-svh bg-indigo-50/50 text-indigo-950">
       <AppHeader/>
-
+      <HabitFormModal
+        open={isFormOpen}
+        onClose={closeForm}
+        onSaved={() => {
+          reload();
+          closeForm();
+        }}
+      />
       <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-5 py-4">
-        <WeekStrip dates={getWeekDays(today)} selectedDate={selectedDate} onSelect={setSelectedDate} />
+        <WeekStrip dates={getWeekDays(today)} selectedDate={selectedDate} onSelect={setSelectedDate}/>
 
         {error && (
           <div role="alert" className="flex items-center justify-between gap-3 rounded-xl bg-red-50 p-3 text-sm text-red-700">
@@ -72,7 +88,7 @@ export default function TodayPage() {
           <p role="status" className="py-12 text-center text-sm">Завантаження…</p>
         ) : habits.error ? null : (
           <>
-            <DaySummary date={selectedDate} completed={completedIds.length} total={items.length} />
+            <DaySummary date={selectedDate} completed={completedIds.length} total={items.length} handleForm={openForm}/>
             <HabitList
               habits={items}
               completedIds={completedIds}

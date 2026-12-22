@@ -10,8 +10,6 @@ import {
 } from "@/features/auth/authApi";
 import { useAuthStore } from "@/features/auth/authStore";
 
-// Non-secret UX hint to avoid unnecessary /auth/refresh calls for logged-out visitors.
-// Never treat this value as proof of authentication; HttpOnly cookies are authoritative.
 const SESSION_HINT_KEY = "habitly_has_session";
 
 let handlersRegistered = false;

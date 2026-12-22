@@ -8,7 +8,7 @@ import { archiveHabit } from '@/features/habits/habitsApi';
 import { useHabit } from '@/features/habits/hooks/useHabit';
 import { Calendar } from '@/features/stats/components/Calendar';
 import { StatCard } from '@/features/stats/components/StatCard';
-import { useHabitActivity } from '@/features/stats/useHabitActivity';
+import { useHabitActivity } from '@/features/stats/hooks/useHabitActivity';
 import { AppHeader } from '@/shared/components/AppHeader';
 import { Button } from '@/shared/components/Button';
 import { Modal } from '@/shared/components/Modal';

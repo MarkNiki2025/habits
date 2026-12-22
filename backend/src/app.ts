@@ -6,9 +6,10 @@ import checkInsRoutes from "./api/checkins/checkins.routes.js";
 import statsRoutes from "./api/stats/stats.routes.js";
 import { authRateLimit } from "./shared/middlewares/rateLimit.js";
 import { errorHandler } from "./shared/middlewares/errorHandler.js";
+import { env } from "./shared/config/environment.config.js";
 
 const app = express();
-const clientUrl = process.env.CLIENT_URL ?? "http://localhost:5173";
+const clientUrl = env.CLIENT_URL;
 
 app.use(express.json());
 app.use(cookieParser());

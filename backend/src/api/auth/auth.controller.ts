@@ -3,10 +3,11 @@ import { login, register, getMe, logout,refresh } from "./auth.service.js";
 import { loginSchema, registerSchema } from "./dto/request.dto.js";
 import { ACCESS_TIME, REFRESH_TIME } from "./constants.js";
 import { apiError } from "../../shared/errors.js";
+import { env } from "../../shared/config/environment.config.js";
 
 const cookieOptions = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
+  secure: env.NODE_ENV === "production",
   sameSite: "lax" as const,
 };
 

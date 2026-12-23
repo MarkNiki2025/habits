@@ -50,8 +50,8 @@ app.use("/api/v1/auth/register", authRateLimit);
 app.use("/api/v1/auth/refresh", authRateLimit);
 app.use("/api/v1/auth", authRoutes);
 
-app.use("/api/v1/habits", habitsRoutes);
 app.use("/api/v1/habits", checkInsRoutes);
+app.use("/api/v1/habits", habitsRoutes);
 app.use("/api/v1/habits", statsRoutes);
 app.use(errorHandler);
 export default app;

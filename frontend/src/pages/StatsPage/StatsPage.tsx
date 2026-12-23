@@ -3,10 +3,9 @@ import { HabitIcon } from '@/features/habits/components/HabitIcon';
 import { useHabits } from '@/features/habits/hooks/useHabits';
 import { StatsChart } from '@/features/stats/components/StatsChart';
 import { getWeekdayRates, useOverviewStats } from '@/features/stats/hooks/useOverviewStats';
-import { AppHeader } from '@/shared/components/AppHeader';
-import { Button } from '@/shared/components/Button';
-import { Card } from '@/shared/components/Card';
-import { EmptyState } from '@/shared/components/EmptyState';
+import { Button } from '@/components/Button';
+import { Card } from '@/components/Card';
+import { EmptyState } from '@/components/EmptyState';
 
 const periods = [7, 30] as const;
 
@@ -23,8 +22,6 @@ export default function StatsPage() {
 
   return (
     <div className="min-h-svh bg-indigo-50/50 text-indigo-950">
-      <AppHeader />
-
       <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-5 py-4">
         <div className="flex items-center justify-between gap-3">
           <h1 className="m-0 text-xl font-bold">Останні {days} днів</h1>

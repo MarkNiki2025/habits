@@ -9,9 +9,8 @@ import { useHabit } from '@/features/habits/hooks/useHabit';
 import { Calendar } from '@/features/stats/components/Calendar';
 import { StatCard } from '@/features/stats/components/StatCard';
 import { useHabitActivity } from '@/features/stats/hooks/useHabitActivity';
-import { AppHeader } from '@/shared/components/AppHeader';
-import { Button } from '@/shared/components/Button';
-import { Modal } from '@/shared/components/Modal';
+import { Button } from '@/components/Button';
+import { Modal } from '@/components/Modal';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { getCalendarDateInTimezone, getWeekdayIndex } from '@/shared/utils/dateHelpers';
 import { HabitFormModal } from '@/features/habits/components/HabitForm';
@@ -59,8 +58,6 @@ export default function HabitDetailPage() {
 
   return (
     <div className="min-h-svh bg-indigo-50/50 text-indigo-950">
-      <AppHeader />
-
       <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-5 py-4">
         {pageError && (
           <div role="alert" className="flex items-center justify-between gap-3 rounded-xl bg-red-50 p-3 text-sm text-red-700">

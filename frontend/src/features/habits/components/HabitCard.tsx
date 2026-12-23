@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CheckinCircle } from '@/features/checkins/CheckinCircle';
 import { HabitIcon } from '@/features/habits/components/HabitIcon';
-import { Card } from '@/shared/components/Card';
+import { Card } from '@/components/Card';
 import { GripVertical } from 'lucide-react';
 import type { RefCallback } from 'react';
 

@@ -1,5 +1,5 @@
 
-import { Button } from '@/shared/components/Button';
+import { Button } from '@/components/Button';
 import { ProgressRing } from './ProgressRing';
 
 type DaySummaryProps = {

@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { useAuthStore } from '@/features/auth/authStore';
-import { useCheckins } from '@/features/checkins/useCheckins';
+import { useCheckins } from '@/features/checkins/hooks/useCheckins'
 import { HabitList } from '@/features/habits/components/HabitList';
 import { useHabits } from '@/features/habits/hooks/useHabits';
-import { AppHeader } from '@/shared/components/AppHeader';
-import { Button } from '@/shared/components/Button';
+import { Button } from '@/components/Button';
 import { useStreaks } from '@/features/stats/hooks/useStreaks';
 import {
   getCalendarDateInTimezone,
@@ -25,7 +24,7 @@ export default function TodayPage() {
   const [selectedDate, setSelectedDate] = useState(today);
 
   const habits = useHabits();
-  const checkins = useCheckins(habits.habits, selectedDate);
+  const checkins = useCheckins(selectedDate);
   const { streaks, refresh: refreshStreak } = useStreaks(habits.habits);
 
   const scheduled = habits.habits.filter((habit) => {
@@ -65,7 +64,6 @@ export default function TodayPage() {
 
   return (
     <div className="min-h-svh bg-indigo-50/50 text-indigo-950">
-      <AppHeader/>
       <HabitFormModal
         open={isFormOpen}
         onClose={closeForm}

@@ -6,7 +6,7 @@ import { DragDropProvider } from '@dnd-kit/react';
 import { move } from '@dnd-kit/helpers';
 
 import { HabitCard } from '@/features/habits/components/HabitCard';
-import { EmptyState } from '@/shared/components/EmptyState';
+import { EmptyState } from '@/components/EmptyState';
 import { SortableHabit } from './SortableHabit';
 
 export type HabitListItem = Omit<

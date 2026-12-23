@@ -2,12 +2,12 @@ import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { initializeAuth } from "@/features/auth/authSession";
 import { GuestRoute, ProtectedRoute } from "@/features/auth/RouteGuards";
-import LoginPage from "./pages/LoginPage";
-import RegisterPage from "@/pages/RegisterPage";
+import LoginPage from "./pages/LoginPage/LoginPage";
+import RegisterPage from "@/pages/RegisterPage/RegisterPage";
 import TodayPage from "@/pages/TodayPage/TodayPage";
-import HabitDetailPage from "@/pages/HabitDetailPage";
-import HabitsPage from "@/pages/HabitsPage";
-import StatsPage from "@/pages/StatsPage";
+import HabitDetailPage from "@/pages/HabitDatailPage/HabitDetailPage";
+import HabitsPage from "@/pages/HabitPage/HabitsPage";
+import StatsPage from "@/pages/StatsPage/StatsPage";
 
 export default function App() {
   useEffect(() => {

@@ -2,13 +2,14 @@ import { Button } from '@/components/Button';
 
 type WeekStripProps = {
   dates: string[];
+  today: string;
   selectedDate: string;
   onSelect: (date: string) => void;
 };
 
 const weekdayFormatter = new Intl.DateTimeFormat('uk-UA', { weekday: 'short' });
 
-export function WeekStrip({ dates, selectedDate, onSelect }: WeekStripProps) {
+export function WeekStrip({ dates, today, selectedDate, onSelect }: WeekStripProps) {
   return (
     <div className="grid grid-cols-7 gap-1">
       {dates.map((date) => {
@@ -20,6 +21,7 @@ export function WeekStrip({ dates, selectedDate, onSelect }: WeekStripProps) {
             key={date}
             variant="ghost"
             aria-pressed={isSelected}
+            disabled={date > today}
             onClick={() => onSelect(date)}
             className={`h-13! min-w-0 flex-col gap-0.5! rounded-xl! px-0! shadow-none! ${
               isSelected

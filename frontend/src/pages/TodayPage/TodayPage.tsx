@@ -73,7 +73,7 @@ export default function TodayPage() {
         }}
       />
       <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-5 py-4">
-        <WeekStrip dates={getWeekDays(today)} selectedDate={selectedDate} onSelect={setSelectedDate}/>
+        <WeekStrip dates={getWeekDays(today)} today={today} selectedDate={selectedDate} onSelect={setSelectedDate}/>
 
         {error && (
           <div role="alert" className="flex items-center justify-between gap-3 rounded-xl bg-red-50 p-3 text-sm text-red-700">

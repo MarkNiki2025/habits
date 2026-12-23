@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react';
-import { Button } from '@/shared/components/Button';
+import { Button } from '@/components/Button';
 
 type CheckinCircleProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onToggle'> & {
   checked: boolean;

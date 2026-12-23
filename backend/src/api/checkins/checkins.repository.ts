@@ -45,3 +45,16 @@ export function findCheckIns(
     orderBy: { date: "asc" },
   });
 }
+
+export function findUserCheckIns(userId: string, fromDate: Date | null, toDate: Date | null) {
+  return db.checkIn.findMany({
+    where: {
+      userId,
+      date: {
+        ...(fromDate ? { gte: fromDate } : {}),
+        ...(toDate ? { lte: toDate } : {}),
+      },
+    },
+    orderBy: { date: "asc" },
+  });
+}

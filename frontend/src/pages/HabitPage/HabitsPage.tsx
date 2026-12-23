@@ -4,8 +4,7 @@ import { getSchedule } from '@/features/habits/getSchedule';
 import { HabitList } from '@/features/habits/components/HabitList';
 import { useHabits } from '@/features/habits/hooks/useHabits';
 import { useAuthStore } from '@/features/auth/authStore';
-import { AppHeader } from '@/shared/components/AppHeader';
-import { Button } from '@/shared/components/Button';
+import { Button } from '@/components/Button';
 import { getCalendarDateInTimezone, getScheduleText } from '@/shared/utils/dateHelpers';
 import { HabitFormModal } from '@/features/habits/components/HabitForm';
 
@@ -37,7 +36,6 @@ export default function HabitsPage() {
 
   return (
     <div className="min-h-svh bg-indigo-50/50 text-indigo-950">
-      <AppHeader />
         <HabitFormModal
           open={isFormOpen}
           onClose={closeForm}

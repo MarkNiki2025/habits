@@ -1,7 +1,7 @@
 import type { RequestHandler } from "express";
 import { ZodError } from "zod";
 import { HttpError } from "../../shared/errors.js";
-import { createCheckIn, deleteCheckIn, listCheckIns } from "./checkins.service.js";
+import { createCheckIn, deleteCheckIn, listCheckIns, listUserCheckIns } from "./checkins.service.js";
 
 function userId(req: Parameters<RequestHandler>[0]): string {
   if (!req.userId) throw new HttpError(401, "Not authenticated");
@@ -34,6 +34,16 @@ export const listCheckInsController: RequestHandler = async (req, res, next) => 
     const from = typeof req.query.from === "string" ? req.query.from : undefined;
     const to = typeof req.query.to === "string" ? req.query.to : undefined;
     res.json(await listCheckIns(userId(req), routeParam(req.params.habitId), from, to));
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const listUserCheckInsController: RequestHandler = async (req, res, next) => {
+  try {
+    const from = typeof req.query.from === "string" ? req.query.from : undefined;
+    const to = typeof req.query.to === "string" ? req.query.to : undefined;
+    res.json(await listUserCheckIns(userId(req), from, to));
   } catch (error) {
     next(error);
   }

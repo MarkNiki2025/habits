@@ -6,8 +6,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { detectUserTimezone } from '@/features/auth/authApi';
 import { registerUser } from '@/features/auth/authSession';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
-import { Button } from '@/shared/components/Button';
-import { Input } from '@/shared/components/Input';
+import { Button } from '@/components/Button';
+import { Input } from '@/components/Input';
 import {
   Card,
   CardContent,
@@ -15,7 +15,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@/shared/components/Card';
+} from '@/components/Card';
 
 const registerSchema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters.'),

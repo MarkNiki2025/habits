@@ -5,8 +5,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { loginUser } from '@/features/auth/authSession';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
-import { Button } from '@/shared/components/Button';
-import { Input } from '@/shared/components/Input';
+import { Button } from '@/components/Button';
+import { Input } from '@/components/Input';
 import {
   Card,
   CardContent,
@@ -14,7 +14,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@/shared/components/Card';
+} from '@/components/Card';
 
 const loginSchema = z.object({
   email: z.string().trim().toLowerCase().pipe(z.email('Enter a valid email address')),

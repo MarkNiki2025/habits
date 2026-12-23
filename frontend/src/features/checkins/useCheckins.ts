@@ -7,10 +7,9 @@ import {
   listAllCheckIns,
 } from '@/features/checkins/checkinsApi';
 
-import type { Habit } from '@/shared/types';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 
-export function useCheckins(habits: Habit[], date: string) {
+export function useCheckins(date: string) {
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [pending, setPending] = useState<Record<string, boolean>>({});
   const [isLoading, setIsLoading] = useState(true);
@@ -31,20 +30,11 @@ export function useCheckins(habits: Habit[], date: string) {
       .then((checkIns) => {
         if (!active) return;
 
-        const checkedIds = new Set(
-          checkIns
-            .filter((checkIn) => checkIn.date.slice(0, 10) === date)
-            .map((checkIn) => checkIn.habitId),
+        setChecked(
+          Object.fromEntries(
+            checkIns.map((checkIn) => [checkIn.habitId, true]),
+          ),
         );
-
-        const result = Object.fromEntries(
-          habits.map((habit) => [
-            habit.id,
-            checkedIds.has(habit.id),
-          ]),
-        );
-
-        setChecked(result);
       })
       .catch((reason: unknown) => {
         if (active) {

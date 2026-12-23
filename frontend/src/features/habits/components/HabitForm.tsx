@@ -5,9 +5,9 @@ import { z } from 'zod';
 import { HabitIcon } from '@/features/habits/components/HabitIcon';
 import { getSchedule } from '@/features/habits/getSchedule';
 import { createHabit, updateHabit } from '@/features/habits/habitsApi';
-import { Button } from '@/shared/components/Button';
-import { Input } from '@/shared/components/Input';
-import { Modal } from '@/shared/components/Modal';
+import { Button } from '@/components/Button';
+import { Input } from '@/components/Input';
+import { Modal } from '@/components/Modal';
 import type { Habit } from '@/shared/types';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 

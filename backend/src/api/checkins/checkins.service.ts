@@ -13,6 +13,7 @@ import {
   deleteCheckInRecords,
   findCheckIn,
   findCheckIns,
+  findUserCheckIns,
 } from "./checkins.repository.js";
 
 async function ownedHabit(userId: string, habitId: string) {
@@ -69,4 +70,11 @@ export async function listCheckIns(userId: string, habitId: string, from?: strin
   const toDate = to ? parseCalendarDate(to) : null;
   if ((from && !fromDate) || (to && !toDate)) throw new HttpError(400, "Invalid calendar date range");
   return findCheckIns(habitId, userId, fromDate, toDate);
+}
+
+export async function listUserCheckIns(userId: string, from?: string, to?: string) {
+  const fromDate = from ? parseCalendarDate(from) : null;
+  const toDate = to ? parseCalendarDate(to) : null;
+  if ((from && !fromDate) || (to && !toDate)) throw new HttpError(400, "Invalid calendar date range");
+  return findUserCheckIns(userId, fromDate, toDate);
 }

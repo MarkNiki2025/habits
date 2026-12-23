@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { logoutUser } from '@/features/auth/authSession';
 import { useAuthStore } from '@/features/auth/authStore';
-import { Button } from '@/shared/components/Button';
+import { Button } from '@/components/Button';
 import { ThemeToggle } from './ThemeToggle';
 
 const links = [

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
-import { Button } from '@/shared/components/Button';
+import { Button } from '@/components/Button';
 import { toggleTheme } from '@/shared/utils/theme';
 
 export function ThemeToggle() {

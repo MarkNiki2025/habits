@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Card } from '@/shared/components/Card';
+import { Card } from '@/components/Card';
 
 type StatCardProps = {
   label: string;

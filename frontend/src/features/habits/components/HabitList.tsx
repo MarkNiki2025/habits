@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
 import { HabitCard } from '@/features/habits/components/HabitCard';
-import { EmptyState } from '@/shared/components/EmptyState';
+import { EmptyState } from '@/components/EmptyState';
 
 type HabitListItem = Omit<ComponentProps<typeof HabitCard>, 'checked' | 'onToggle'> & {
   id: string;

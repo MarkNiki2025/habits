@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { listCheckInsInRange } from '@/features/checkins/checkinsApi';
+import { listAllCheckIns } from '@/features/checkins/checkinsApi';
 import { getSchedule } from '@/features/habits/getSchedule';
-import { getHabitStats } from '@/features/stats/statsApi';
+import { listHabitsStats } from '@/features/stats/statsApi';
 import type { Habit } from '@/shared/types';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { addCalendarDays, getWeekdayIndex } from '@/shared/utils/dateHelpers';
@@ -21,17 +21,25 @@ type Result = {
   error: string | null;
 };
 
-async function loadRow(habit: Habit, days: 7 | 30): Promise<Row> {
-  const { period, completionRate } = await getHabitStats(habit.id, days);
-  const checkIns = await listCheckInsInRange(habit.id, period.from, period.to);
+async function loadRows(habits: Habit[], days: 7 | 30): Promise<Row[]> {
+  if (habits.length === 0) return [];
 
-  return {
-    habit,
-    rate: completionRate,
-    from: period.from,
-    to: period.to,
-    completedDates: new Set(checkIns.map((checkIn) => checkIn.date.slice(0, 10))),
-  };
+  const stats = await listHabitsStats(days);
+  if (stats.length === 0) return [];
+
+  const { from, to } = stats[0].period;
+  const checkIns = await listAllCheckIns(from, to);
+
+  return habits.flatMap((habit) => {
+    const habitStats = stats.find((item) => item.habitId === habit.id);
+    if (!habitStats) return [];
+
+    const completedDates = checkIns
+      .filter((checkIn) => checkIn.habitId === habit.id)
+      .map((checkIn) => checkIn.date.slice(0, 10));
+
+    return [{ habit, rate: habitStats.completionRate, from, to, completedDates: new Set(completedDates) }];
+  });
 }
 
 export function getWeekdayRates(rows: Row[]) {
@@ -58,7 +66,7 @@ export function useOverviewStats(habits: Habit[], days: 7 | 30) {
   useEffect(() => {
     let active = true;
 
-    void Promise.all(habits.map((habit) => loadRow(habit, days)))
+    void loadRows(habits, days)
       .then((rows) => {
         if (active) setResult({ habits, days, rows, error: null });
       })

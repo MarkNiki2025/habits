@@ -20,3 +20,14 @@ export function findCheckInsUntil(habitId: string, userId: string, until: Date) 
     where: { habitId, userId, date: { lte: until } },
   });
 }
+
+export function findActiveHabitsWithHistory(userId: string, until: Date) {
+  return db.habit.findMany({
+    where: { userId, archived: false },
+    include: {
+      scheduleVersions: { orderBy: { effectiveFrom: "asc" } },
+      checkIns: { where: { date: { lte: until } } },
+    },
+    orderBy: { createdAt: "asc" },
+  });
+}

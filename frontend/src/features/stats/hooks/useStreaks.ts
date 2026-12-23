@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { getHabitStats } from '@/features/stats/statsApi';
+import { getHabitStats, listHabitsStats } from '@/features/stats/statsApi';
 import type { Habit } from '@/shared/types';
 
 export function useStreaks(habits: Habit[]) {
@@ -19,8 +19,21 @@ export function useStreaks(habits: Habit[]) {
   }, []);
 
   useEffect(() => {
-    habits.forEach((habit) => void refresh(habit.id));
-  }, [habits, refresh]);
+    if (habits.length === 0) return;
+    let active = true;
+
+    void listHabitsStats()
+      .then((stats) => {
+        if (active) setStreaks(Object.fromEntries(stats.map((item) => [item.habitId, item.currentStreak])));
+      })
+      .catch(() => {
+        if (active) setStreaks({});
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [habits]);
 
   return { streaks, refresh };
 }

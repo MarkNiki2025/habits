@@ -8,3 +8,7 @@ export interface HabitStatsResponseDto {
   longestStreak: number;
   completionRate: number | null;
 }
+
+export interface HabitStatsListItemDto extends HabitStatsResponseDto {
+  habitId: string;
+}

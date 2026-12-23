@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAuthStore } from '@/features/auth/authStore';
-import { useCheckins } from '@/features/checkins/useCheckins';
+import { useCheckins } from '@/features/checkins/hooks/useCheckins';
 import { HabitList } from '@/features/habits/components/HabitList';
 import { useHabits } from '@/features/habits/hooks/useHabits';
 import { AppHeader } from '@/shared/components/AppHeader';

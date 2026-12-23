@@ -13,8 +13,6 @@
     "@dnd-kit/helpers": "^0.5.4",
     "@dnd-kit/react": "^0.5.4",
     "@hookform/resolvers": "^7.0.24",
-    "@react-router/dev": "^8.5.5",
-    "@react-router/node": "^8.5.5",
     "apexcharts": "^8.10.1",
     "axios": "^1.22.0",
     "lucide-react": "^1.95.0",
@@ -24,7 +22,6 @@
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.94.0",
     "react-router": "^8.5.5",
-    "react-router-dom": "^7.18.8",
     "zod": "^4.6.7",
     "zustand": "^5.1.1"
   },

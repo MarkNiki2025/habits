@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { loginUser } from '@/features/auth/authSession';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
+import { getSafeRedirectPath } from '@/routes/getSafeRedirectPath';
 import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
 import {
@@ -22,25 +23,6 @@ const loginSchema = z.object({
 });
 
 type TLogin = z.infer<typeof loginSchema>;
-
-type RedirectState = {
-  from?: {
-    pathname?: string;
-    search?: string;
-    hash?: string;
-  };
-};
-
-function getSafeRedirectPath(state: unknown): string {
-  const from = (state as RedirectState | null)?.from;
-  const pathname = from?.pathname;
-
-  if (typeof pathname === 'string' && pathname.startsWith('/') && !pathname.startsWith('//')) {
-    return `${pathname}${from?.search ?? ''}${from?.hash ?? ''}`;
-  }
-
-  return '/';
-}
 
 export default function LoginPage() {
   const navigate = useNavigate();

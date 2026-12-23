@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { useAuthStore } from '@/features/auth/authStore';
 import { getSchedule } from '@/features/habits/getSchedule';
 import { HabitIcon } from '@/features/habits/components/HabitIcon';

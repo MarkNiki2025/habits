@@ -1,6 +1,9 @@
-import AppRouter from "./routes";
+import { RouterProvider } from "react-router/dom";
 import { initializeAuth } from "./features/auth/authSession";
+import { router } from "./routes";
+
 initializeAuth();
+
 export default function App() {
-  return <AppRouter />;
+  return <RouterProvider router={router} />;
 }

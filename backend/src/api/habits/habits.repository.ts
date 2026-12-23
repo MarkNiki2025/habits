@@ -52,7 +52,7 @@ export async function findUniqeHabit(id:string,  client: Prisma.TransactionClien
     });
 }
 
-export async function update(data:UpdateHabitRequestDto,userId :string,effectiveFrom:Date|string, habit : HabitWithSchedule, yesterday :Date | null) {
+export async function update(data:UpdateHabitRequestDto,userId :string,effectiveFrom:Date, habit : HabitWithSchedule, yesterday :Date | null) {
     return db.$transaction(async (tx) => {
         await tx.habit.update({
             where: { id: habit.id },
@@ -63,14 +63,20 @@ export async function update(data:UpdateHabitRequestDto,userId :string,effective
             },
         });
          if (data.daysOfWeek) {
-            const current = (await findByIdOne(habit.id,userId,tx))?.scheduleVersions[0];
+            const current = (await findByIdOne(habit.id,userId,tx))?.scheduleVersions.find((version) => version.effectiveTo === null);
             if (!current) {
                 throw new HttpError(409, "Current schedule version not found")
             }
             const sameSchedule = current.daysOfWeek.length === data.daysOfWeek.length 
             && [...current.daysOfWeek].sort().join(",") === [...data.daysOfWeek].sort().join(",");
 
-            if (!sameSchedule) {
+            if (!sameSchedule && current.effectiveFrom >= effectiveFrom) {
+                // The version started today, so there is no history to keep.
+                await tx.habitScheduleVersion.update({
+                    where: { id: current.id },
+                    data: { daysOfWeek: data.daysOfWeek },
+                });
+            } else if (!sameSchedule) {
                 if (!yesterday) {
                     throw new HttpError(500, "Unable to determine schedule date")
                 };
